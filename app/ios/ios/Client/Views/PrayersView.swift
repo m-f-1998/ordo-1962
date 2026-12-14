@@ -35,13 +35,17 @@ struct Prayer: View {
         LiturgicalLanguage.source ( for: lang )
     }
 
-    func ChangeLanguage ( ) -> some View {
+    func ChangeLanguage ( latinMissing: Bool = false, onMissingLatin: ( ( ) -> Void )? = nil ) -> some View {
         Menu {
             ForEach ( LiturgicalLanguage.embeddedChoices ) { choice in
                 Button {
+                    let missing = latinMissing && choice.id == LiturgicalLanguage.latin
                     select ( choice )
+                    if missing {
+                        onMissingLatin? ( )
+                    }
                 } label: {
-                    languageRow ( choice )
+                    languageRow ( choice, note: latinMissing && choice.id == LiturgicalLanguage.latin ? "No text for this prayer" : nil )
                 }
             }
             if !machineChoices.isEmpty {
@@ -82,8 +86,15 @@ struct Prayer: View {
     }
 
     @ViewBuilder
-    private func languageRow ( _ choice: LanguageChoice ) -> some View {
-        if !LiturgicalLanguage.isEmbedded ( choice.id ) && !choice.installed {
+    private func languageRow ( _ choice: LanguageChoice, note: String? = nil ) -> some View {
+        if let note {
+            VStack ( alignment: .leading, spacing: 2 ) {
+                languageTitle ( choice )
+                Text ( note )
+                    .font ( .caption )
+                    .foregroundStyle ( .secondary )
+            }
+        } else if !LiturgicalLanguage.isEmbedded ( choice.id ) && !choice.installed {
             VStack ( alignment: .leading, spacing: 2 ) {
                 languageTitle ( choice )
                 Text ( "Download" )
@@ -93,6 +104,10 @@ struct Prayer: View {
         } else {
             languageTitle ( choice )
         }
+    }
+
+    private func hasLatinText ( _ prayers: PrayerLanguageData, _ route: PrayerRoute ) -> Bool {
+        !prayers.GetPrayer ( lang: LiturgicalLanguage.latin, category: route.category, name: route.name ).isEmpty
     }
 
     /// Opens Apple's sheet again for the language that did not finish downloading.
@@ -202,15 +217,7 @@ struct Prayer: View {
                             ForEach ( prayers.GetCategories ( lang: listLanguage ), id: \.self ) { category in
                                 Section {
                                     ForEach ( prayers.GetPrayerNames ( lang: listLanguage, cat: category ), id: \.self ) { name in
-                                        NavigationLink {
-                                            PrayerPassage (
-                                                name: label ( name ),
-                                                text: prayers.GetPrayer ( lang: listLanguage, category: category, name: name ),
-                                                language: lang,
-                                                onUnavailable: { }
-                                            )
-                                            .id ( lang )
-                                        } label: {
+                                        NavigationLink ( value: PrayerRoute ( category: category, name: name ) ) {
                                             Text ( label ( name ) )
                                         }
                                     }
@@ -219,7 +226,19 @@ struct Prayer: View {
                                 }
                             }
                         }
+                        .id ( "\(lang)|\(namesRevision)" )
                     }
+                }
+                .navigationDestination ( for: PrayerRoute.self ) { route in
+                    PrayerPassageScreen (
+                        latinMissing: !hasLatinText ( prayers, route ),
+                        name: label ( route.name ),
+                        text: prayers.GetPrayer ( lang: listLanguage, category: route.category, name: route.name ),
+                        language: lang
+                    ) { missing, leave in
+                        ChangeLanguage ( latinMissing: missing, onMissingLatin: leave )
+                    }
+                    .id ( "\(lang)|\(namesRevision)" )
                 }
                 .background {
                 MachineLanguageHost (
@@ -276,6 +295,38 @@ struct Prayer: View {
     }
 }
 
+private struct PrayerRoute: Hashable {
+    let category: String
+    let name: String
+}
+
+private struct PrayerPassageScreen<Menu: View>: View {
+    @Environment(\.dismiss) private var dismiss
+    let latinMissing: Bool
+    let name: String
+    let text: String
+    let language: String
+    let menu: ( Bool, @escaping ( ) -> Void ) -> Menu
+
+    var body: some View {
+        PrayerPassage (
+            name: name,
+            text: text,
+            language: language,
+            onUnavailable: { }
+        )
+        .toolbar {
+            ToolbarItem ( placement: .automatic ) {
+                menu ( latinMissing ) { dismiss ( ) }
+            }
+        }
+        .onAppear {
+            guard latinMissing, language == LiturgicalLanguage.latin else { return }
+            dismiss ( )
+        }
+    }
+}
+
 private struct PrayerPassage: View {
     let name: String
     let text: String
@@ -292,19 +343,29 @@ private struct PrayerPassage: View {
         self.text = text
         self.language = language
         self.onUnavailable = onUnavailable
+        let loaded = Self.presentation ( language: language, text: text, token: 0 )
+        _shown = State ( initialValue: loaded.shown )
+        _translating = State ( initialValue: loaded.translating )
+        _token = State ( initialValue: loaded.token )
+    }
+
+    /// The open prayer follows a language change made on the list or on this page.
+    private func reload ( language: String, text: String ) {
+        let loaded = Self.presentation ( language: language, text: text, token: token )
+        shown = loaded.shown
+        translating = loaded.translating
+        missing = false
+        token = loaded.token
+    }
+
+    private static func presentation ( language: String, text: String, token: Int ) -> ( shown: String, translating: Bool, token: Int ) {
         if LiturgicalLanguage.isEmbedded ( language ) {
-            _shown = State ( initialValue: text )
-            _translating = State ( initialValue: false )
-            _token = State ( initialValue: 0 )
-        } else if let hit = TranslationCache.shared.translation ( language: language, source: text ) {
-            _shown = State ( initialValue: hit )
-            _translating = State ( initialValue: false )
-            _token = State ( initialValue: 0 )
-        } else {
-            _shown = State ( initialValue: text )
-            _translating = State ( initialValue: true )
-            _token = State ( initialValue: 1 )
+            return ( text, false, 0 )
         }
+        if let hit = TranslationCache.shared.translation ( language: language, source: text ) {
+            return ( hit, false, 0 )
+        }
+        return ( text, true, token + 1 )
     }
 
     private var creditLine: String? {
@@ -377,6 +438,12 @@ private struct PrayerPassage: View {
         .frame ( maxWidth: .infinity, maxHeight: .infinity, alignment: .top )
         .navigationTitle ( "" )
         .navigationBarTitleDisplayMode ( .inline )
+        .onChange ( of: language ) { _, newLanguage in
+            reload ( language: newLanguage, text: text )
+        }
+        .onChange ( of: text ) { _, newText in
+            reload ( language: language, text: newText )
+        }
         .background {
             MachineLanguageHost (
                 choices: .constant ( [ ] ),

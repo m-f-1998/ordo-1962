@@ -27,9 +27,66 @@ struct Tag: View {
                 Capsule ( )
                     .stroke ( Color.secondary.opacity ( 0.4 ), lineWidth: isLightModeWhite ? 1 : 0 )
             )
-            .multilineTextAlignment ( .center )
-            .lineLimit ( 2 )
-            .fixedSize ( horizontal: false, vertical: true )
-            .layoutPriority ( 1 )
+            .lineLimit ( 1 )
+            .fixedSize ( horizontal: true, vertical: true )
+    }
+}
+
+/// Keeps each tag on one line and moves the whole tag down when the row runs out of width.
+struct TagFlow: Layout {
+    var spacing: CGFloat = 5
+    var lineSpacing: CGFloat = 5
+
+    func sizeThatFits ( proposal: ProposedViewSize, subviews: Subviews, cache: inout ( ) ) -> CGSize {
+        let width = proposal.width ?? .greatestFiniteMagnitude
+        let rows = rows ( width: width, subviews: subviews )
+        let height = rows.map ( \.height ).reduce ( 0, + ) + lineSpacing * CGFloat ( max ( rows.count - 1, 0 ) )
+        return CGSize ( width: proposal.width ?? rows.map ( \.width ).max ( ) ?? 0, height: height )
+    }
+
+    func placeSubviews ( in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ( ) ) {
+        var y = bounds.minY
+        for row in rows ( width: bounds.width, subviews: subviews ) {
+            var x = bounds.minX
+            for item in row.items {
+                item.view.place (
+                    at: CGPoint ( x: x, y: y ),
+                    proposal: ProposedViewSize ( width: item.size.width, height: item.size.height )
+                )
+                x += item.size.width + spacing
+            }
+            y += row.height + lineSpacing
+        }
+    }
+
+    private struct Item {
+        let view: LayoutSubview
+        let size: CGSize
+    }
+
+    private struct Row {
+        var items: [ Item ] = [ ]
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func rows ( width: CGFloat, subviews: Subviews ) -> [ Row ] {
+        var rows: [ Row ] = [ ]
+        var row = Row ( )
+        for view in subviews {
+            let size = view.sizeThatFits ( .unspecified )
+            let nextWidth = row.items.isEmpty ? size.width : row.width + spacing + size.width
+            if !row.items.isEmpty && nextWidth > width {
+                rows.append ( row )
+                row = Row ( )
+            }
+            row.items.append ( Item ( view: view, size: size ) )
+            row.width = row.items.count == 1 ? size.width : row.width + spacing + size.width
+            row.height = max ( row.height, size.height )
+        }
+        if !row.items.isEmpty {
+            rows.append ( row )
+        }
+        return rows
     }
 }

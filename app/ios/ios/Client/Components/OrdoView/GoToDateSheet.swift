@@ -36,41 +36,43 @@ struct GoToDateSheet: View {
     }
 
     var body: some View {
-        VStack ( spacing: 0 ) {
-            HStack {
-                Button ( "Cancel" ) { dismiss ( ) }
-                    .foregroundStyle ( .secondary )
-                Spacer ( )
-                Text ( "Go To Date" )
-                    .fontWeight ( .semibold )
-                Spacer ( )
-                Button ( "Select" ) {
-                    let cal = Calendar.current
-                    let year = cal.component ( .year, from: selectedDate )
-                    dismiss ( )
-                    onSelect ( year, selectedDate )
-                }
-                .bold ( )
-                .foregroundStyle ( .red )
+        NavigationStack {
+            ScrollView {
+                DatePicker (
+                    "Date",
+                    selection: $selectedDate,
+                    in: minDate...maxDate,
+                    displayedComponents: .date
+                )
+                .datePickerStyle ( .graphical )
+                .labelsHidden ( )
+                .tint ( .red )
+                .fixedSize ( horizontal: false, vertical: true )
+                .frame ( maxWidth: .infinity )
+                .padding ( .horizontal )
             }
-            .padding ( .horizontal )
-            .padding ( .vertical, 10 )
-
-            Divider ( )
-
-            DatePicker (
-                "",
-                selection: $selectedDate,
-                in: minDate...maxDate,
-                displayedComponents: .date
-            )
-            .datePickerStyle ( .graphical )
-            .labelsHidden ( )
-            .tint ( .red )
-            .padding ( .horizontal )
+            .scrollBounceBehavior ( .basedOnSize )
+            .navigationTitle ( "Go To Date" )
+            .navigationBarTitleDisplayMode ( .inline )
+            .toolbar {
+                ToolbarItem ( placement: .cancellationAction ) {
+                    Button ( "Cancel" ) { dismiss ( ) }
+                }
+                ToolbarItem ( placement: .confirmationAction ) {
+                    Button ( "Go" ) { confirm ( ) }
+                        .fontWeight ( .bold )
+                        .disabled ( !isInRange )
+                }
+            }
         }
-        .presentationDetents ( [ .medium ] )
-        .presentationDragIndicator ( .hidden )
-        .interactiveDismissDisabled ( )
+        .presentationDetents ( [ .large ] )
+        .presentationDragIndicator ( .visible )
+        .presentationContentInteraction ( .scrolls )
+    }
+
+    private func confirm ( ) {
+        let year = Calendar.current.component ( .year, from: selectedDate )
+        dismiss ( )
+        onSelect ( year, selectedDate )
     }
 }

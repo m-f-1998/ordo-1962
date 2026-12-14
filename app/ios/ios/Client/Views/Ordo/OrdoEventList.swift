@@ -8,14 +8,13 @@ import SwiftUI
 struct OrdoEventList: View {
     @Environment(ActiveData.self) var activeData
     @Binding var search: String
+    @Binding var results: [ OrdoDay ]
     @Binding var year: Int
-    @Binding var searchIsActive: Bool
     /// When set, a tap selects the day instead of pushing a new screen. Used on iPad and iPhone Duo.
     var onSelect: ( ( OrdoDay ) -> Void )? = nil
     var selectedID: String? = nil
     var scrollToID: String? = nil
 
-    @State private var flatSearchResults: [ OrdoDay ] = []
     /// The list lays out at 1 January. Stay covered until today is actually on screen.
     @State private var placed = false
 
@@ -67,7 +66,7 @@ struct OrdoEventList: View {
                             .font ( .system ( size: 12, weight: .bold, design: .serif ) )
                             .foregroundStyle ( .red )
                         ) {
-                            ForEach ( flatSearchResults ) { day in
+                            ForEach ( results ) { day in
                                 dayLink ( day ) {
                                     OrdoRow ( feast: day, year: String ( self.year ) )
                                 }
@@ -79,7 +78,7 @@ struct OrdoEventList: View {
                 }
                     .listSectionSpacing ( .compact )
                     .overlay {
-                        if self.flatSearchResults.isEmpty, !self.search.isEmpty {
+                        if self.results.isEmpty, !self.search.isEmpty {
                             ContentUnavailableView.search ( text: self.search )
                         }
                     }
@@ -90,6 +89,7 @@ struct OrdoEventList: View {
                 }
             }
             .onAppear {
+                guard search.isEmpty else { return }
                 if let scrollToID, !scrollToID.isEmpty {
                     place ( proxy, id: scrollToID )
                     placed = true
@@ -105,21 +105,19 @@ struct OrdoEventList: View {
                 }
             }
             .onChange ( of: scrollToID ) { _, id in
-                guard let id, !id.isEmpty else { return }
+                guard search.isEmpty, let id, !id.isEmpty else { return }
                 placed = true
                 DispatchQueue.main.async {
-                    self.place ( proxy, id: id )
-                }
-            }
-            .onChange ( of: searchIsActive ) { _, active in
-                if !active {
-                    flatSearchResults = []
+                    self.place ( proxy, id: id, animated: true )
                 }
             }
             .onChange ( of: year ) { _, newYear in
                 guard search.isEmpty else { return }
                 if let scrollToID, !scrollToID.isEmpty {
-                    place ( proxy, id: scrollToID )
+                    let target = scrollToID
+                    DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.15 ) {
+                        self.place ( proxy, id: target, animated: true )
+                    }
                     return
                 }
                 let id: String
@@ -136,7 +134,7 @@ struct OrdoEventList: View {
             }
             .task ( id: search ) {
                 guard !search.isEmpty else {
-                    flatSearchResults = []
+                    results = []
                     return
                 }
 
@@ -156,12 +154,18 @@ struct OrdoEventList: View {
                 }.value
 
                 guard !Task.isCancelled else { return }
-                flatSearchResults = filtered
+                results = filtered
             }
         }
     }
 
-    private func place ( _ proxy: ScrollViewProxy, id: String ) {
+    private func place ( _ proxy: ScrollViewProxy, id: String, animated: Bool = false ) {
+        if animated {
+            withAnimation {
+                proxy.scrollTo ( id, anchor: .top )
+            }
+            return
+        }
         var transaction = Transaction ( )
         transaction.disablesAnimations = true
         withTransaction ( transaction ) {

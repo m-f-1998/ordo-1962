@@ -41,7 +41,7 @@ struct OrdoRow: View {
 
             VStack ( alignment: .leading, spacing: 4 ) {
                 OrdoFeast ( data: self.feast.celebrations, theme: theme )
-                HStack ( spacing: 5 ) {
+                TagFlow ( spacing: 5 ) {
                     if !self.feast.season.title.isEmpty {
                         Tag (
                             title: self.feast.season.title,
@@ -55,8 +55,11 @@ struct OrdoRow: View {
                             accent: LiturgicalTheme ( colors: "v" ).accent
                         )
                     }
-                }.padding ( [ .top ], 4 )
+                }
+                .frame ( maxWidth: .infinity, alignment: .leading )
+                .padding ( [ .top ], 4 )
             }
+            .frame ( maxWidth: .infinity, alignment: .leading )
         }
         .padding ( .vertical, 4 )
     }

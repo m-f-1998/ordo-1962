@@ -13,6 +13,10 @@ struct OrdoView: View {
     @Environment(TabStateHandler.self) private var tabState
 
     @State var search: String = ""
+    @State private var searchResults: [ OrdoDay ] = [ ]
+    /// The Duo hides the sidebar when a result is opened. Keep the query across that dismissal.
+    @State private var keepSearch = false
+    @State private var columns: NavigationSplitViewVisibility = .automatic
     @State var first_load: Bool = true
     @State var year: Int = CurrentYear ( )
     @State private var showGoToDate = false
@@ -34,16 +38,15 @@ struct OrdoView: View {
             GoToDateSheet (
                 initialDate: currentlyViewingDate,
                 onSelect: { chosenYear, date in
-                    currentlyViewingDate = date
-                    let cal = Calendar.current
+                    var cal = Calendar ( identifier: .gregorian )
+                    cal.locale = Locale ( identifier: "en_GB" )
                     let month = cal.shortMonthSymbols [ cal.component ( .month, from: date ) - 1 ]
-                    let day   = cal.component ( .day, from: date )
+                    let day = cal.component ( .day, from: date )
                     self.year = chosenYear
-                    let target = activeData.GetYear ( year: chosenYear )?.getDay ( month: month, day: day )
-                    if let id = target?.date.combined, !id.isEmpty {
-                        selectedDayID = id
-                        scrollTarget = id
-                    }
+                    currentlyViewingDate = date
+                    guard let id = activeData.GetYear ( year: chosenYear )?.getDay ( month: month, day: day ).date.combined,
+                          !id.isEmpty, id != "01 Jan 0001" else { return }
+                    reveal ( id: id )
                 }
             )
         }
@@ -57,18 +60,19 @@ struct OrdoView: View {
 
     /// iPad 13" and the iPhone Duo inner display. The ordo stays put and the propers open beside it.
     private var wideOrdo: some View {
-        NavigationSplitView {
+        NavigationSplitView ( columnVisibility: $columns ) {
             eventList ( onSelect: { day in
+                keepSearch = !search.isEmpty
                 selectedDayID = day.date.combined
                 currentlyViewingDate = date ( from: day )
             } )
-            .navigationTitle ( "Ordo" )
+            .navigationTitle ( "" )
             .navigationBarTitleDisplayMode ( .inline )
             .searchable ( text: $search, isPresented: Binding (
                 get: { tabState.isSearching },
                 set: { tabState.isSearching = $0 }
             ), prompt: "Search feasts and seasons…" )
-            .toolbar { calendarToolbar }
+            .toolbar { ordoToolbar }
         } detail: {
             if let day = selectedDay {
                 DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
@@ -84,6 +88,16 @@ struct OrdoView: View {
             }
         }
         .navigationSplitViewStyle ( .balanced )
+        .onChange ( of: search ) { old, new in
+            if keepSearch, new.isEmpty, !old.isEmpty {
+                search = old
+            }
+        }
+        .onChange ( of: columns ) { _, visibility in
+            if visibility != .detailOnly {
+                keepSearch = false
+            }
+        }
         .onAppear {
             if selectedDayID == nil {
                 let today = activeData.GetIDToday ( )
@@ -95,7 +109,7 @@ struct OrdoView: View {
         .onChange ( of: year ) { _, newYear in
             guard let selectedDayID else { return }
             let parts = selectedDayID.split ( separator: " " )
-            guard parts.count == 3 else { return }
+            guard parts.count == 3, parts [ 2 ] != Substring ( String ( newYear ) ) else { return }
             let moved = "\(parts[0]) \(parts[1]) \(newYear)"
             if activeData.GetYear ( year: newYear )?.ordo.flatMap({ $0 }).contains(where: { $0.date.combined == moved }) == true {
                 self.selectedDayID = moved
@@ -109,38 +123,13 @@ struct OrdoView: View {
                 eventList ( onSelect: nil )
                     .scrollDismissesKeyboard ( .immediately )
                     .scrollIndicators ( .hidden )
+                    .navigationTitle ( "" )
                     .navigationBarTitleDisplayMode ( .inline )
                     .searchable ( text: $search, isPresented: Binding (
                         get: { tabState.isSearching },
                         set: { tabState.isSearching = $0 }
                     ), prompt: "Search feasts and seasons…" )
-                    .toolbar {
-                        ToolbarItemGroup ( placement: .topBarTrailing ) {
-                            Menu {
-                                Button {
-                                    if self.year != CurrentYear ( ) {
-                                        self.year = CurrentYear ( )
-                                    }
-                                    currentlyViewingDate = .now
-                                    DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.1 ) {
-                                        withAnimation {
-                                            proxy.scrollTo ( self.activeData.GetIDToday ( ), anchor: .top )
-                                        }
-                                    }
-                                } label: {
-                                    Label ( "Go To Today", systemImage: "calendar.circle.fill" )
-                                }
-                                Button {
-                                    showGoToDate = true
-                                } label: {
-                                    Label ( "Go To Date…", systemImage: "calendar.badge.clock" )
-                                }
-                            } label: {
-                                Image ( systemName: "calendar" )
-                                    .fontWeight ( .medium )
-                            }
-                        }
-                    }
+                    .toolbar { ordoToolbar }
                     .onChange ( of: self.year ) { _, newYear in
                         if newYear == CurrentYear ( ) {
                             currentlyViewingDate = .now
@@ -189,30 +178,48 @@ struct OrdoView: View {
     private func eventList ( onSelect: ( ( OrdoDay ) -> Void )? ) -> some View {
         OrdoEventList (
             search: self.$search,
+            results: self.$searchResults,
             year: self.$year,
-            searchIsActive: Binding (
-                get: { tabState.isSearching },
-                set: { tabState.isSearching = $0 }
-            ),
             onSelect: onSelect,
             selectedID: selectedDayID,
             scrollToID: scrollTarget
         )
     }
 
+    private let firstYear = 2023
+    private let lastYear = 2123
+
     @ToolbarContentBuilder
-    private var calendarToolbar: some ToolbarContent {
-        ToolbarItemGroup ( placement: .topBarTrailing ) {
+    private var ordoToolbar: some ToolbarContent {
+        ToolbarItem ( placement: .principal ) {
+            HStack ( spacing: 18 ) {
+                Button {
+                    stepYear ( -1 )
+                } label: {
+                    Image ( systemName: "chevron.left" )
+                }
+                .disabled ( year <= firstYear )
+                .accessibilityLabel ( "Previous year" )
+
+                Text ( verbatim: String ( year ) )
+                    .font ( .headline.monospacedDigit ( ) )
+                    .accessibilityLabel ( "Year \(year)" )
+
+                Button {
+                    stepYear ( 1 )
+                } label: {
+                    Image ( systemName: "chevron.right" )
+                }
+                .disabled ( year >= lastYear )
+                .accessibilityLabel ( "Next year" )
+            }
+            .buttonStyle ( .plain )
+            .foregroundStyle ( .primary )
+        }
+        ToolbarItem ( placement: .topBarTrailing ) {
             Menu {
                 Button {
-                    if self.year != CurrentYear ( ) {
-                        self.year = CurrentYear ( )
-                    }
-                    currentlyViewingDate = .now
-                    let today = activeData.GetIDToday ( )
-                    if !today.isEmpty {
-                        selectedDayID = today
-                    }
+                    goToToday ( )
                 } label: {
                     Label ( "Go To Today", systemImage: "calendar.circle.fill" )
                 }
@@ -228,11 +235,45 @@ struct OrdoView: View {
         }
     }
 
+    private func stepYear ( _ delta: Int ) {
+        let next = year + delta
+        guard next >= firstYear, next <= lastYear else { return }
+        guard let id = activeData.GetYear ( year: next )?.ordo.first?.first?.date.combined, !id.isEmpty else {
+            year = next
+            return
+        }
+        keepSearch = false
+        search = ""
+        tabState.isSearching = false
+        year = next
+        currentlyViewingDate = Calendar.current.date ( from: DateComponents ( year: next, month: 1, day: 1 ) ) ?? currentlyViewingDate
+        selectedDayID = id
+        scrollTarget = id
+    }
+
     private var selectedDay: OrdoDay? {
         guard let selectedDayID, !selectedDayID.isEmpty else { return nil }
         return activeData.GetYear ( year: year )?.ordo
             .flatMap { $0 }
             .first { $0.date.combined == selectedDayID }
+    }
+
+    private func goToToday ( ) {
+        if self.year != CurrentYear ( ) {
+            self.year = CurrentYear ( )
+        }
+        currentlyViewingDate = .now
+        let today = activeData.GetIDToday ( )
+        guard !today.isEmpty else { return }
+        reveal ( id: today )
+    }
+
+    private func reveal ( id: String ) {
+        selectedDayID = id
+        scrollTarget = nil
+        DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.15 ) {
+            scrollTarget = id
+        }
     }
 
     private func openLinkedDay ( _ id: String? ) {
@@ -243,6 +284,7 @@ struct OrdoView: View {
             .flatMap ( { $0 } )
             .first ( where: { $0.date.combined == id } ) else { return }
         tabState.openDayID = nil
+        keepSearch = false
         tabState.isSearching = false
         search = ""
         year = linkedYear
