@@ -36,17 +36,24 @@ struct DisplayDate: View {
 
     var body: some View {
         VStack ( spacing: 2 ) {
-            Text ( self.day )
-                .font ( .system ( size: 11 ) )
+            Text ( today ? "Today" : self.day )
+                .font ( .system ( size: 11, weight: today ? .semibold : .regular ) )
+                .foregroundStyle ( Color.secondary )
             Text ( self.date )
                 .font ( .system ( size: 22, weight: .bold ) )
+                .foregroundStyle ( .primary )
             Text ( self.month )
                 .font ( .system ( size: 11 ) )
+                .foregroundStyle ( Color.secondary )
         }
             .frame ( maxWidth: 52, maxHeight: .infinity )
+            .padding ( .vertical, 6 )
             .multilineTextAlignment ( .center )
-            .foregroundStyle ( .primary )
-            .background ( Color.clear )
+            .background ( today ? theme.mark.opacity ( 0.14 ) : Color.clear )
             .clipShape ( RoundedRectangle ( cornerRadius: 8 ) )
+            .overlay (
+                RoundedRectangle ( cornerRadius: 8 )
+                    .stroke ( today ? theme.mark.opacity ( 0.85 ) : Color.clear, lineWidth: 1.5 )
+            )
     }
 }

@@ -18,6 +18,9 @@ struct RenderMarkdown: View {
         )
             .lineSpacing ( 10 )
             .font ( .system ( .body, design: .serif ) )
-            .padding ( 20 )
+            .multilineTextAlignment ( .leading )
+            .frame ( maxWidth: .infinity, alignment: .leading )
+            .padding ( .horizontal, 16 )
+            .padding ( .vertical, 8 )
     }
 }

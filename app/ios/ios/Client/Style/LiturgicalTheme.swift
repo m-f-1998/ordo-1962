@@ -38,6 +38,11 @@ struct LiturgicalTheme {
         accentSubtle = accent.opacity ( 0.12 )
     }
 
+    /// White vestments disappear on a light page. Gold keeps them visible.
+    var mark: Color {
+        isWhite ? Color ( red: 0.72, green: 0.56, blue: 0.16 ) : accent
+    }
+
     /// Convenience initialiser from a `SeasonData` object.
     init ( season: SeasonData ) {
         self.init ( colors: season.colors )

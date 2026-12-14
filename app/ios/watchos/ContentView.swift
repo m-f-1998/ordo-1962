@@ -6,47 +6,64 @@
 //
 
 import SwiftUI
+import WatchKit
 
 struct WatchOrdoRow: View {
     let day: OrdoDay
+    var isToday: Bool = false
 
     private var theme: LiturgicalTheme { LiturgicalTheme ( day: day ) }
 
+    /// Ultra 4 is 211pt wide. Older Ultras are 205pt. Ordinary watches are narrower.
+    private var isUltra: Bool { WKInterfaceDevice.current ( ).screenBounds.width >= 205 }
+
+    private var rail: Color {
+        theme.isWhite ? Color ( red: 0.72, green: 0.56, blue: 0.16 ) : theme.accent
+    }
+
     var body: some View {
         VStack ( alignment: .leading, spacing: 4 ) {
-            // Sleek Header: Date info
             HStack {
-                Text ( day.date.combined.uppercased ( ) )
-                    .font ( .system ( size: 10, weight: .bold, design: .serif ) )
-                    .foregroundStyle ( theme.accent )
+                Text ( isToday ? "TODAY" : day.date.combined.uppercased ( ) )
+                    .font ( .system ( size: isUltra ? 12 : 10, weight: .bold, design: .serif ) )
+                    .foregroundStyle ( rail )
                     .tracking ( 1.2 )
-                
                 Spacer ( )
+                if isToday {
+                    Text ( day.date.combined.uppercased ( ) )
+                        .font ( .system ( size: 10, weight: .semibold, design: .serif ) )
+                        .foregroundStyle ( .secondary )
+                }
             }
             .padding ( .top, 8 )
             .padding ( .horizontal, 10 )
-            
+
             Divider ( )
-                .background ( theme.accent.opacity ( 0.25 ) )
+                .background ( rail.opacity ( 0.25 ) )
                 .padding ( .horizontal, 10 )
-            
+
             ForEach ( day.celebrations, id: \.id ) { celebration in
                 VStack ( alignment: .leading, spacing: 2 ) {
                     Text ( celebration.title )
-                        .font ( .system ( size: 13, weight: .semibold, design: .serif ) )
+                        .font ( .system ( size: isUltra ? 16 : 13, weight: .semibold, design: .serif ) )
                         .foregroundStyle ( .primary )
                         .minimumScaleFactor ( 0.8 )
-                        .lineLimit ( 3 )
+                        .lineLimit ( isUltra ? 4 : 3 )
                     Text ( "CLASS \(celebration.rank)" )
-                        .font ( .system ( size: 9, weight: .bold, design: .serif ) )
-                        .foregroundStyle ( theme.accent )
+                        .font ( .system ( size: isUltra ? 11 : 9, weight: .bold, design: .serif ) )
+                        .foregroundStyle ( rail )
+                    if isUltra, !day.fasting.isEmpty {
+                        Text ( day.fasting.joined ( separator: ", " ) )
+                            .font ( .system ( size: 11, design: .serif ) )
+                            .foregroundStyle ( .secondary )
+                    }
                 }
                 .padding ( .horizontal, 10 )
                 .padding ( .bottom, 8 )
             }
         }
         .frame ( maxWidth: .infinity, alignment: .leading )
-        .background ( theme.accentSubtle )
+        .background ( theme.isWhite ? rail.opacity ( 0.18 ) : theme.accentSubtle )
         .clipShape ( RoundedRectangle ( cornerRadius: 10, style: .continuous ) )
         .padding ( .vertical, 2 )
     }
@@ -58,9 +75,9 @@ struct WatchOrdoList: View {
     var body: some View {
         ScrollView ( .vertical, showsIndicators: false ) {
             LazyVStack ( spacing: 6 ) {
-                ForEach ( ordo, id: \.id ) { day in
+                ForEach ( Array ( ordo.enumerated ( ) ), id: \.element.id ) { index, day in
                     NavigationLink ( destination: WatchDisplayPropers ( celebrations: day.celebrations ) ) {
-                        WatchOrdoRow ( day: day )
+                        WatchOrdoRow ( day: day, isToday: index == 0 )
                     }
                     .buttonStyle ( .plain )
                 }

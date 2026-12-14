@@ -5,155 +5,127 @@
 
 import SwiftUI
 
-struct TodayCard: View {
-    @Environment(\.colorScheme) var colorScheme
-    let day: OrdoDay
-
-    private var theme: LiturgicalTheme { LiturgicalTheme ( day: day ) }
-
-    var body: some View {
-        if let feast = day.celebrations.first {
-            let isLightModeWhite = (colorScheme == .light && theme.isWhite)
-
-            NavigationLink {
-                DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
-            } label: {
-                VStack ( alignment: .leading, spacing: 10 ) {
-                    HStack {
-                        Text ( "Today — \(day.date.combined)" )
-                            .font ( .caption )
-                            .fontWeight ( .semibold )
-                            .foregroundStyle ( isLightModeWhite ? Color.primary : theme.accent )
-                        Spacer ( )
-                        Text ( day.season.title )
-                            .font ( .caption )
-                            .foregroundStyle ( isLightModeWhite ? Color.secondary : theme.accent.opacity ( 0.8 ) )
-                    }
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text ( feast.title )
-                            .font ( .system ( size: 18, weight: .semibold, design: .serif ) )
-                            .foregroundStyle ( .primary )
-                            .multilineTextAlignment ( .leading )
-                        
-                        ForEach(feast.commemorations) { commemoration in
-                            Text("Commemoration: \(commemoration.title)")
-                                .font(.system(size: 13, design: .serif))
-                                .foregroundStyle(.secondary)
-                                .italic()
-                                .multilineTextAlignment(.leading)
-                        }
-                    }
-                    HStack ( spacing: 8 ) {
-                        Text ( "Class \(feast.rank)" )
-                            .font ( .caption )
-                            .foregroundStyle ( .secondary )
-                        if !day.fasting.isEmpty {
-                            Text ( "·" ).foregroundStyle ( .secondary )
-                            Text ( day.fasting.joined ( separator: ", " ) )
-                                .font ( .caption )
-                                .foregroundStyle ( .secondary )
-                        }
-                    }
-                }
-                .padding ( )
-                .frame ( maxWidth: .infinity, alignment: .leading )
-                .background ( .clear )
-                .clipShape ( RoundedRectangle ( cornerRadius: 12 ) )
-                .overlay (
-                    RoundedRectangle ( cornerRadius: 12 )
-                        .stroke ( isLightModeWhite ? Color.secondary.opacity ( 0.40 ) : theme.accent.opacity ( 0.60 ), lineWidth: 2 )
-                )
-            }
-            .buttonStyle ( .plain )
-            .padding ( .horizontal )
-        }
-    }
-}
-
 struct OrdoEventList: View {
     @Environment(ActiveData.self) var activeData
     @Binding var search: String
     @Binding var year: Int
     @Binding var searchIsActive: Bool
-    
-    @State private var searchResults: [ [ OrdoDay ] ] = []
+    /// When set, a tap selects the day instead of pushing a new screen. Used on iPad and iPhone Duo.
+    var onSelect: ( ( OrdoDay ) -> Void )? = nil
+    var selectedID: String? = nil
+
     @State private var flatSearchResults: [ OrdoDay ] = []
+    /// The list lays out at 1 January. Stay covered until today is actually on screen.
+    @State private var placed = false
 
-    private var isCurrentYear: Bool { year == CurrentYear ( ) }
+    private var months: [ [ OrdoDay ] ] {
+        activeData.GetYear ( year: year )?.ordo ?? []
+    }
 
-    private var today: OrdoDay? {
-        guard isCurrentYear, search.isEmpty, !searchIsActive else { return nil }
-        return activeData.GetYear ( year: year )?.getDay ( month: CurrentMonth ( ), day: CurrentDay ( ) )
+    private var todayID: String {
+        activeData.GetIDToday ( )
+    }
+
+    /// Current year, not searching. Other years and search results open at the top.
+    private var opensOnToday: Bool {
+        search.isEmpty && year == CurrentYear ( ) && !todayID.isEmpty
     }
 
     var body: some View {
-        List {
-            if let todayDay = today {
-                TodayCard ( day: todayDay )
-                    .id ( "today-card" )
-                    .listRowInsets ( EdgeInsets ( ) )
-                    .listRowBackground ( Color.clear )
-                    .listRowSeparator ( .hidden )
-            }
-            
-            if search.isEmpty {
-                ForEach ( searchResults, id: \.self ) { month in
-                    Section ( header: Text ( month.first?.date.month.uppercased ( ) ?? "" )
-                        .font ( .system ( size: 14, weight: .bold, design: .serif ) )
-                        .foregroundStyle ( .red )
-                        .padding ( .top, 10 )
-                    ) {
-                        ForEach ( month ) { day in
-                            NavigationLink {
-                                DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
-                            } label: {
-                                OrdoRow ( feast: day, year: String ( self.year ) )
+        monthList
+    }
+
+    private var monthList: some View {
+        ScrollViewReader { proxy in
+            ZStack {
+                List {
+                    if search.isEmpty {
+                        ForEach ( months, id: \.self ) { month in
+                            Section ( header: Text ( month.first?.date.month.uppercased ( ) ?? "" )
+                                .font ( .system ( size: 14, weight: .bold, design: .serif ) )
+                                .foregroundStyle ( .red )
+                                .padding ( .top, 10 )
+                            ) {
+                                ForEach ( month ) { day in
+                                    dayLink ( day ) {
+                                        OrdoRow ( feast: day, year: String ( self.year ) )
+                                    }
+                                    .id ( day.date.combined )
+                                    .onAppear {
+                                        if day.date.combined == todayID {
+                                            placed = true
+                                        }
+                                    }
+                                    .padding ( [ .vertical ], 8 )
+                                }
                             }
-                            .id ( day.date.combined )
-                            .padding ( [ .vertical ], 8 )
+                            .id ( month.first?.date.month ?? "" )
+                        }
+                    } else {
+                        Section ( header: Text ( "SEARCH RESULTS" )
+                            .font ( .system ( size: 12, weight: .bold, design: .serif ) )
+                            .foregroundStyle ( .red )
+                        ) {
+                            ForEach ( flatSearchResults ) { day in
+                                dayLink ( day ) {
+                                    OrdoRow ( feast: day, year: String ( self.year ) )
+                                }
+                                .id ( day.date.combined )
+                                .padding ( [ .vertical ], 8 )
+                            }
                         }
                     }
-                    .id ( month.first?.date.month ?? "" )
                 }
-            } else {
-                Section ( header: Text ( "SEARCH RESULTS" )
-                    .font ( .system ( size: 12, weight: .bold, design: .serif ) )
-                    .foregroundStyle ( .red )
-                ) {
-                    ForEach ( flatSearchResults ) { day in
-                        NavigationLink {
-                            DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
-                        } label: {
-                            OrdoRow ( feast: day, year: String ( self.year ) )
+                    .listSectionSpacing ( .compact )
+                    .overlay {
+                        if self.flatSearchResults.isEmpty, !self.search.isEmpty {
+                            ContentUnavailableView.search ( text: self.search )
                         }
-                        .id ( day.date.combined )
-                        .padding ( [ .vertical ], 8 )
                     }
+
+                if opensOnToday && !placed {
+                    Color ( uiColor: .systemGroupedBackground )
+                        .frame ( maxWidth: .infinity, maxHeight: .infinity )
                 }
             }
-        }
-            .listSectionSpacing ( .compact )
-            .overlay {
-                if self.flatSearchResults.isEmpty, !self.search.isEmpty {
-                    ContentUnavailableView.search ( text: self.search )
+            .onAppear {
+                guard opensOnToday, !placed else { return }
+                place ( proxy, id: todayID )
+                DispatchQueue.main.async {
+                    place ( proxy, id: self.todayID )
+                }
+                DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.3 ) {
+                    placed = true
                 }
             }
             .onChange ( of: searchIsActive ) { _, active in
                 if !active {
-                    searchResults = activeData.GetYear ( year: year )?.ordo ?? []
                     flatSearchResults = []
                 }
             }
+            .onChange ( of: year ) { _, newYear in
+                guard search.isEmpty else { return }
+                let id: String
+                if newYear == CurrentYear ( ) {
+                    let today = activeData.GetIDToday ( )
+                    guard !today.isEmpty else { return }
+                    id = today
+                } else if let first = months.first?.first?.date.combined, !first.isEmpty {
+                    id = first
+                } else {
+                    return
+                }
+                place ( proxy, id: id )
+            }
             .task ( id: search ) {
-                if search.isEmpty {
-                    searchResults = activeData.GetYear ( year: year )?.ordo ?? []
+                guard !search.isEmpty else {
                     flatSearchResults = []
                     return
                 }
-                
+
                 guard let snapshot = activeData.getSearchSnapshot ( year: year ) else { return }
                 let queryWords = search.lowercased ( ).components ( separatedBy: .whitespacesAndNewlines ).filter { !$0.isEmpty }
-                
+
                 let filtered: [ OrdoDay ] = await Task.detached ( priority: .userInitiated ) {
                     var result: [ OrdoDay ] = []
                     for entry in snapshot.entries {
@@ -165,13 +137,37 @@ struct OrdoEventList: View {
                     }
                     return result
                 }.value
-                
+
                 guard !Task.isCancelled else { return }
                 flatSearchResults = filtered
             }
-            .task ( id: year ) {
-                searchResults = activeData.GetYear ( year: year )?.ordo ?? []
-                flatSearchResults = []
+        }
+    }
+
+    private func place ( _ proxy: ScrollViewProxy, id: String ) {
+        var transaction = Transaction ( )
+        transaction.disablesAnimations = true
+        withTransaction ( transaction ) {
+            proxy.scrollTo ( id, anchor: .top )
+        }
+    }
+
+    @ViewBuilder
+    private func dayLink < Label: View > ( _ day: OrdoDay, @ViewBuilder label: ( ) -> Label ) -> some View {
+        if let onSelect {
+            Button {
+                onSelect ( day )
+            } label: {
+                label ( )
             }
+            .buttonStyle ( .plain )
+            .listRowBackground ( selectedID == day.date.combined ? Color.primary.opacity ( 0.06 ) : nil )
+        } else {
+            NavigationLink {
+                DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
+            } label: {
+                label ( )
+            }
+        }
     }
 }

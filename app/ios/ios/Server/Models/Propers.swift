@@ -43,3 +43,79 @@ struct PropersData: Codable {
         return ""
     }
 }
+
+struct LanguageChoice: Identifiable, Hashable {
+    let id: String
+    let name: String
+    var installed: Bool = true
+}
+
+/// The last language the user chose, and an optional second text. Nothing else writes them.
+final class PropersLanguageStore {
+    static let shared = PropersLanguageStore ( )
+    private let key = "propers-lang"
+    private let alsoKey = "propers-also"
+    private(set) var current: String
+    private(set) var also: String?
+
+    private init ( ) {
+        current = UserDefaults.standard.string ( forKey: key ) ?? LiturgicalLanguage.english
+        let saved = UserDefaults.standard.string ( forKey: alsoKey )
+        also = ( saved?.isEmpty == false && saved != current ) ? saved : nil
+    }
+
+    func choose ( _ language: String ) {
+        current = language
+        UserDefaults.standard.set ( language, forKey: key )
+        if also == language {
+            chooseAlso ( nil )
+        }
+    }
+
+    func chooseAlso ( _ language: String? ) {
+        let language = ( language?.isEmpty == false && language != current ) ? language : nil
+        also = language
+        if let language {
+            UserDefaults.standard.set ( language, forKey: alsoKey )
+        } else {
+            UserDefaults.standard.removeObject ( forKey: alsoKey )
+        }
+    }
+}
+
+enum LiturgicalLanguage {
+    static let english = "English"
+    static let latin = "Latin"
+
+    static func isEmbedded ( _ language: String ) -> Bool {
+        language == english || language == latin
+    }
+
+    /// Latin is read from the missal text. Every other language is produced from the English.
+    static func source ( for language: String ) -> String {
+        language == latin ? latin : english
+    }
+
+    static var embeddedChoices: [ LanguageChoice ] {
+        [
+            LanguageChoice ( id: english, name: english ),
+            LanguageChoice ( id: latin, name: latin )
+        ]
+    }
+
+    static func propersCredit ( for language: String, name _: String ) -> String {
+        switch language {
+        case latin:
+            return "Latin from the Missale Romanum, 1962."
+        case english:
+            return "English from the Divinum Officium propers."
+        default:
+            return "Machine translation from the English of the Divinum Officium propers. Not a liturgical translation."
+        }
+    }
+
+    static func prayerCredit ( for language: String, name _: String ) -> String? {
+        guard !isEmbedded ( language ) else { return nil }
+        return "From the English, for reference."
+    }
+}

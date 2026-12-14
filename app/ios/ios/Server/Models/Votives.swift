@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 import OrderedCollections
 
-@Model final class VotiveData: Decodable, @unchecked Sendable {
+@Model final class VotiveData: Decodable {
     var id: String = UUID ( ).uuidString
     var title: String
     var masses: Array<Masses>?

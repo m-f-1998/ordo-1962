@@ -34,6 +34,14 @@ var calendar_details = [
     Some are dead set against their use, however, in new editions of the 1962 Missale Romanum they are included. They are "ad libitum", which means that the priest can choose whether to use them. The "Neo-Gallican" prefaces are shown by default in this app and the alternative is listed in the options for the days feast.
     """,
 
+    "The Texts": """
+    Latin from the Missale Romanum, 1962.
+
+    English from the Divinum Officium propers. That project states that its liturgical texts are, to the best of its knowledge, in the public domain. This app does not claim them.
+
+    Other languages are translated on the device from that English. A language is kept on this device after it is read. It is not a liturgical translation, and it is not copied into the year files.
+    """,
+
     "Votive Masses": """
     Votive Masses are always optional and are generally of the 4th class. They should not be offered on a liturgical day of the 1st or 2nd class. Votive Masses should not be offered on a liturgical day of the 3rd class unless there applies one of these exceptions:
 

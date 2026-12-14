@@ -89,6 +89,12 @@ struct WatchDisplayPropers: View {
                             .padding ( )
                             .frame ( maxWidth: .infinity, alignment: .center )
                     } else {
+                        Text ( LiturgicalLanguage.propersCredit ( for: lang, name: lang ) )
+                            .font ( .system ( size: 9 ) )
+                            .foregroundStyle ( .secondary )
+                            .multilineTextAlignment ( .leading )
+                            .frame ( maxWidth: .infinity, alignment: .leading )
+                            .padding ( .bottom, 2 )
                         ForEach ( Array ( propers.keys ), id: \.self ) { title in
                             VStack ( alignment: .leading, spacing: 4 ) {
                                 Text ( title.uppercased ( ) )

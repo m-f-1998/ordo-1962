@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-@Model final class PrayerLanguageData: Decodable, @unchecked Sendable {
+@Model final class PrayerLanguageData: Decodable {
     private var res: [ String : PrayerCategoryData ] = [ : ]
     
     required init ( from decoder: Decoder ) throws {

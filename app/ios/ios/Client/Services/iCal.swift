@@ -66,27 +66,34 @@ class iCal {
                     let calendar = try self.GetCalendar ( title: self.title )
                     Task {
                         let formatter = FormatDate ( date: .short, time: .none )
-                        for MonthName in Calendar.current.shortMonthSymbols {
-                            let month = self.current_ordo.getMonth ( month: MonthName )
-                            for day in month {
-                                for feast in day.celebrations {
-                                    let event = EKEvent ( eventStore: self.store )
-                                    event.title = feast.title + " (Class \(String(feast.rank)))"
-                                    event.isAllDay = true
-                                    guard let eventDate = formatter.date ( from: "\(day.date.day) \(day.date.month) \(self.current_ordo.year)" ) else { continue }
-                                    event.startDate = eventDate
-                                    event.endDate = eventDate
-                                    event.notes = feast.commemorations.map { ( x ) -> String in
-                                        return "Commemoration Today: " + x.title
-                                    }.joined ( separator: "\n" )
-                                    event.calendar = calendar
-                                    try self.store.save ( event, span: .futureEvents )
+                        do {
+                            for MonthName in Calendar.current.shortMonthSymbols {
+                                let month = self.current_ordo.getMonth ( month: MonthName )
+                                for day in month {
+                                    for feast in day.celebrations {
+                                        let event = EKEvent ( eventStore: self.store )
+                                        event.title = feast.title + " (Class \(String(feast.rank)))"
+                                        event.isAllDay = true
+                                        guard let eventDate = formatter.date ( from: "\(day.date.day) \(day.date.month) \(self.current_ordo.year)" ) else { continue }
+                                        event.startDate = eventDate
+                                        event.endDate = eventDate
+                                        event.notes = feast.commemorations.map { ( x ) -> String in
+                                            return "Commemoration Today: " + x.title
+                                        }.joined ( separator: "\n" )
+                                        event.calendar = calendar
+                                        try self.store.save ( event, span: .futureEvents )
+                                    }
                                 }
                             }
-                        }
-                        DispatchQueue.main.async {
-                            self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "iCal Successfully Created" )
-                            completion ( )
+                            DispatchQueue.main.async {
+                                self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "iCal Successfully Created" )
+                                completion ( )
+                            }
+                        } catch {
+                            DispatchQueue.main.async {
+                                self.status.alertToast = AlertToast ( type: .error ( .red ), title: "iCal Could Not Be Saved" )
+                                completion ( )
+                            }
                         }
                     }
                 } catch iCalError.duplicate {

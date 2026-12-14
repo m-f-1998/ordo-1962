@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 import OrderedCollections
 
-@Model class OrdoYear: Codable, Hashable, Identifiable, @unchecked Sendable {
+@Model class OrdoYear: Codable, Hashable, Identifiable {
     var id: String = UUID ( ).uuidString
     public private(set) var ordo: [ [ OrdoDay ] ]
     public private(set) var year: Int

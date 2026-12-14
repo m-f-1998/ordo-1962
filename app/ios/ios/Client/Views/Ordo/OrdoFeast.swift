@@ -40,6 +40,7 @@ struct OrdoFeast: View {
                     Text ( feast.options )
                         .font ( .system ( size: 11 ) )
                         .foregroundStyle ( .secondary )
+                        .fixedSize ( horizontal: false, vertical: true )
                 }
             }
         }

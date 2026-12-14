@@ -12,8 +12,14 @@ struct OrdoRow: View {
     let feast: OrdoDay
     let year: String
 
+    /// Colour of the Mass. A feast keeps its own colour.
     private var theme: LiturgicalTheme {
         LiturgicalTheme ( day: feast )
+    }
+
+    /// Colour of the season, kept even when the feast wears something else.
+    private var seasonTheme: LiturgicalTheme {
+        LiturgicalTheme ( season: feast.season )
     }
 
     var body: some View {
@@ -36,11 +42,13 @@ struct OrdoRow: View {
             VStack ( alignment: .leading, spacing: 4 ) {
                 OrdoFeast ( data: self.feast.celebrations, theme: theme )
                 HStack ( spacing: 5 ) {
-                    Tag (
-                        title: self.feast.season.title,
-                        accent: theme.accent,
-                        isWhite: theme.isWhite
-                    )
+                    if !self.feast.season.title.isEmpty {
+                        Tag (
+                            title: self.feast.season.title,
+                            accent: seasonTheme.accent,
+                            isWhite: seasonTheme.isWhite
+                        )
+                    }
                     ForEach ( self.feast.fasting, id: \.self ) { fast in
                         Tag (
                             title: fast,
