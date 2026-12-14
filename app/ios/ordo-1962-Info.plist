@@ -8,6 +8,17 @@
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Ordo 1962</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mfrankland.ordo-62</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ordo1962</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

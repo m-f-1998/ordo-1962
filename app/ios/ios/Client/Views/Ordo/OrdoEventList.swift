@@ -13,6 +13,7 @@ struct OrdoEventList: View {
     /// When set, a tap selects the day instead of pushing a new screen. Used on iPad and iPhone Duo.
     var onSelect: ( ( OrdoDay ) -> Void )? = nil
     var selectedID: String? = nil
+    var scrollToID: String? = nil
 
     @State private var flatSearchResults: [ OrdoDay ] = []
     /// The list lays out at 1 January. Stay covered until today is actually on screen.
@@ -89,6 +90,11 @@ struct OrdoEventList: View {
                 }
             }
             .onAppear {
+                if let scrollToID, !scrollToID.isEmpty {
+                    place ( proxy, id: scrollToID )
+                    placed = true
+                    return
+                }
                 guard opensOnToday, !placed else { return }
                 place ( proxy, id: todayID )
                 DispatchQueue.main.async {
@@ -98,6 +104,13 @@ struct OrdoEventList: View {
                     placed = true
                 }
             }
+            .onChange ( of: scrollToID ) { _, id in
+                guard let id, !id.isEmpty else { return }
+                placed = true
+                DispatchQueue.main.async {
+                    self.place ( proxy, id: id )
+                }
+            }
             .onChange ( of: searchIsActive ) { _, active in
                 if !active {
                     flatSearchResults = []
@@ -105,6 +118,10 @@ struct OrdoEventList: View {
             }
             .onChange ( of: year ) { _, newYear in
                 guard search.isEmpty else { return }
+                if let scrollToID, !scrollToID.isEmpty {
+                    place ( proxy, id: scrollToID )
+                    return
+                }
                 let id: String
                 if newYear == CurrentYear ( ) {
                     let today = activeData.GetIDToday ( )

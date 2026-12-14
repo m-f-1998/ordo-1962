@@ -93,12 +93,13 @@ class ActiveData {
     
     private func LoadYearSync ( year: Int ) -> OrdoYear? {
         let resourceName = "\(year)"
-        guard let url = Bundle.main.url ( forResource: resourceName, withExtension: "zlib", subdirectory: "data/ordo" )
-             ?? Bundle.main.url ( forResource: resourceName, withExtension: "json", subdirectory: "data/ordo" )
-             ?? Bundle.main.url ( forResource: resourceName, withExtension: "zlib", subdirectory: "data" )
-             ?? Bundle.main.url ( forResource: resourceName, withExtension: "json", subdirectory: "data" )
-             ?? Bundle.main.url ( forResource: resourceName, withExtension: "zlib" )
-             ?? Bundle.main.url ( forResource: resourceName, withExtension: "json" )
+        let bundle = Bundle.ordoData
+        guard let url = bundle.url ( forResource: resourceName, withExtension: "zlib", subdirectory: "data/ordo" )
+             ?? bundle.url ( forResource: resourceName, withExtension: "json", subdirectory: "data/ordo" )
+             ?? bundle.url ( forResource: resourceName, withExtension: "zlib", subdirectory: "data" )
+             ?? bundle.url ( forResource: resourceName, withExtension: "json", subdirectory: "data" )
+             ?? bundle.url ( forResource: resourceName, withExtension: "zlib" )
+             ?? bundle.url ( forResource: resourceName, withExtension: "json" )
         else { return nil }
         
         do {

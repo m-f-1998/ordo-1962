@@ -11,6 +11,8 @@ import SwiftUI
 class TabStateHandler {
     var selected: Int = 0
     var isSearching: Bool = false
+    /// Day id from a widget tap, such as "14 Dec 2026". The ordo opens it and clears this.
+    var openDayID: String? = nil
 
     private func IsSelected ( tab: Int ) -> Bool {
         return selected == tab

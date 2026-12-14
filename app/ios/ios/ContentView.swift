@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     @Environment(ActiveData.self) var activeData
     @Environment(NetworkMonitor.self) var net
+    @Environment(TabStateHandler.self) private var tabState
     var api: API
 
     init ( api: API ) {
@@ -61,6 +62,12 @@ struct ContentView: View {
         }
         .onAppear {
             self.GetData ( )
+        }
+        .onOpenURL { url in
+            guard let id = OrdoLink.dayID ( from: url ) else { return }
+            tabState.selected = 0
+            tabState.isSearching = false
+            tabState.openDayID = id
         }
     }
 }

@@ -19,6 +19,7 @@ struct OrdoView: View {
     @State private var currentlyViewingDate: Date = .now
     @State private var selectedDayID: String?
     @State private var scrollTarget: String?
+    @State private var openedDay: OrdoDay?
     @State private var screenshotPropers = false
 
     var body: some View {
@@ -45,6 +46,12 @@ struct OrdoView: View {
                     }
                 }
             )
+        }
+        .onChange ( of: tabState.openDayID ) { _, id in
+            openLinkedDay ( id )
+        }
+        .onAppear {
+            openLinkedDay ( tabState.openDayID )
         }
     }
 
@@ -154,6 +161,11 @@ struct OrdoView: View {
                             }
                         }
                     }
+                    .navigationDestination ( item: $openedDay ) { day in
+                        DisplayPropers ( celebrations: day.celebrations.filter { $0.propers.count > 0 } )
+                            .navigationTitle ( day.celebrations.first?.title ?? "Propers" )
+                            .navigationBarTitleDisplayMode ( .inline )
+                    }
                     .navigationDestination ( isPresented: $screenshotPropers ) {
                         let day = activeData.GetYear ( )?.getDay ( month: CurrentMonth ( ), day: CurrentDay ( ) )
                         DisplayPropers ( celebrations: day?.celebrations.filter { $0.propers.count > 0 } ?? [ ] )
@@ -183,7 +195,8 @@ struct OrdoView: View {
                 set: { tabState.isSearching = $0 }
             ),
             onSelect: onSelect,
-            selectedID: selectedDayID
+            selectedID: selectedDayID,
+            scrollToID: scrollTarget
         )
     }
 
@@ -220,6 +233,26 @@ struct OrdoView: View {
         return activeData.GetYear ( year: year )?.ordo
             .flatMap { $0 }
             .first { $0.date.combined == selectedDayID }
+    }
+
+    private func openLinkedDay ( _ id: String? ) {
+        guard let id, !id.isEmpty else { return }
+        let parts = id.split ( separator: " " )
+        guard parts.count == 3, let linkedYear = Int ( parts [ 2 ] ) else { return }
+        guard let ordoDay = activeData.GetYear ( year: linkedYear )?.ordo
+            .flatMap ( { $0 } )
+            .first ( where: { $0.date.combined == id } ) else { return }
+        tabState.openDayID = nil
+        tabState.isSearching = false
+        search = ""
+        year = linkedYear
+        currentlyViewingDate = date ( from: ordoDay )
+        selectedDayID = id
+        scrollTarget = id
+        guard sizeClass != .regular else { return }
+        DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.35 ) {
+            openedDay = ordoDay
+        }
     }
 
     private func date ( from day: OrdoDay ) -> Date {

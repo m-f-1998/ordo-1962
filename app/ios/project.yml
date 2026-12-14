@@ -110,7 +110,6 @@ targets:
       - path: ios/Extensions.swift
       - path: ios/Client/Style/LiturgicalTheme.swift
       - path: ios/Client/Services/DateFormatter.swift
-      - ../data
     dependencies:
       - package: swift-collections
         product: OrderedCollections

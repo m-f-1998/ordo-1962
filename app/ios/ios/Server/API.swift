@@ -87,29 +87,30 @@ class API {
         let resourceName = components.last ?? ""
         let isOrdo = url.contains ( "ordo/" )
         let ext = isOrdo ? "zlib" : "json"
+        let bundle = Bundle.ordoData
         
         var fileURL: URL? = nil
         
-        fileURL = Bundle.main.url ( forResource: resourceName, withExtension: ext )
+        fileURL = bundle.url ( forResource: resourceName, withExtension: ext )
         
         if fileURL == nil {
             let subDirectory = "data" + ( components.count > 1 ? "/" + components.dropLast ( ).joined ( separator: "/" ) : "" )
-            fileURL = Bundle.main.url ( forResource: resourceName, withExtension: ext, subdirectory: subDirectory )
+            fileURL = bundle.url ( forResource: resourceName, withExtension: ext, subdirectory: subDirectory )
         }
         
         if fileURL == nil && components.count > 1 {
             let subDirectory = components.dropLast ( ).joined ( separator: "/" )
-            fileURL = Bundle.main.url ( forResource: resourceName, withExtension: ext, subdirectory: subDirectory )
+            fileURL = bundle.url ( forResource: resourceName, withExtension: ext, subdirectory: subDirectory )
         }
         
         if fileURL == nil {
-            fileURL = Bundle.main.url ( forResource: resourceName, withExtension: ext, subdirectory: "data" )
+            fileURL = bundle.url ( forResource: resourceName, withExtension: ext, subdirectory: "data" )
         }
         
         if fileURL == nil && isOrdo {
-            fileURL = Bundle.main.url ( forResource: resourceName, withExtension: "json", subdirectory: "data/ordo" ) ??
-                      Bundle.main.url ( forResource: resourceName, withExtension: "json", subdirectory: "data" ) ??
-                      Bundle.main.url ( forResource: resourceName, withExtension: "json" )
+            fileURL = bundle.url ( forResource: resourceName, withExtension: "json", subdirectory: "data/ordo" ) ??
+                      bundle.url ( forResource: resourceName, withExtension: "json", subdirectory: "data" ) ??
+                      bundle.url ( forResource: resourceName, withExtension: "json" )
         }
         
         guard let finalURL = fileURL else {
