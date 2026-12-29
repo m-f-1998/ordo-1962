@@ -17,6 +17,7 @@ struct OrdoEventList: View {
 
     /// The list lays out at 1 January. Stay covered until today is actually on screen.
     @State private var placed = false
+    @State private var pageScroll = PageScroll ( )
 
     private var months: [ [ OrdoDay ] ] {
         activeData.GetYear ( year: year )?.ordo ?? []
@@ -77,6 +78,7 @@ struct OrdoEventList: View {
                     }
                 }
                     .listSectionSpacing ( .compact )
+                    .background ( PageScrollFinder ( page: pageScroll ) )
                     .overlay {
                         if self.results.isEmpty, !self.search.isEmpty {
                             ContentUnavailableView.search ( text: self.search )
@@ -160,17 +162,7 @@ struct OrdoEventList: View {
     }
 
     private func place ( _ proxy: ScrollViewProxy, id: String, animated: Bool = false ) {
-        if animated {
-            withAnimation {
-                proxy.scrollTo ( id, anchor: .top )
-            }
-            return
-        }
-        var transaction = Transaction ( )
-        transaction.disablesAnimations = true
-        withTransaction ( transaction ) {
-            proxy.scrollTo ( id, anchor: .top )
-        }
+        pageScroll.jump ( proxy, to: id, animated: animated )
     }
 
     @ViewBuilder

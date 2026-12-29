@@ -15,7 +15,7 @@ struct FeastInfo: View {
     var body: some View {
         Text ( self.title )
             .frame ( alignment: .leading )
-            .font ( .system ( size: self.title_size, weight: isPrimary ? .semibold : .regular, design: .serif ) )
+            .font ( .system ( size: self.title_size, weight: isPrimary ? .semibold : .regular ) )
     }
 }
 

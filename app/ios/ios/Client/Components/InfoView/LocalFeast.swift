@@ -14,7 +14,7 @@ struct LocalFeast: View {
         VStack ( alignment: .leading, spacing: 8 ) {
             // Sleek Header (Date)
             Text ( data.date.uppercased ( ) )
-                .font ( .system ( size: 12, weight: .bold, design: .serif ) )
+                .font ( .system ( size: 12, weight: .bold ) )
                 .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
                 .tracking ( 1.2 )
                 .padding ( .top, 14 )
@@ -26,7 +26,7 @@ struct LocalFeast: View {
             
             // Sleek Content (Feast Title)
             Text ( data.title )
-                .font ( .system ( size: 14, weight: .semibold, design: .serif ) )
+                .font ( .system ( size: 14, weight: .semibold ) )
                 .foregroundStyle ( .primary )
                 .multilineTextAlignment ( .leading )
                 .padding ( .horizontal, 16 )

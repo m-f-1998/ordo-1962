@@ -9,6 +9,7 @@ import SwiftUI
 
 struct RenderMarkdown: View {
     var text: String
+    @AppStorage(ReadingSize.key) private var readingSize = ReadingSize.standard
 
     var body: some View {
         Text (
@@ -17,7 +18,7 @@ struct RenderMarkdown: View {
             ) ) ?? AttributedString ( self.text )
         )
             .lineSpacing ( 10 )
-            .font ( .system ( .body, design: .serif ) )
+            .font ( ReadingSize.font ( for: readingSize ) )
             .multilineTextAlignment ( .leading )
             .frame ( maxWidth: .infinity, alignment: .leading )
             .padding ( .horizontal, 16 )

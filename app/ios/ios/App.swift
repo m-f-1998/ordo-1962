@@ -20,7 +20,7 @@ struct OrdoiOS: App {
         _activeData = State ( initialValue: activeData )
         _api = State ( initialValue: API ( activeData: activeData ) )
         preWarmKeyboard ( )
-        FastingNotificationManager.shared.register ( )
+        RetiredFastingNotice.clear ( )
     }
 
     var body: some Scene {

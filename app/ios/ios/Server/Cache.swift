@@ -9,6 +9,9 @@ import SwiftUI
 import SwiftData
 
 class Cache {
+    /// Bump when bundled locale or prayers change, so a same-version build reloads them.
+    static let dataRevision = "dioceses-2"
+    static let dataRevisionKey = "ordo-data-revision"
     private var container: ModelContainer!
     private var context: ModelContext!
     init ( ) {
@@ -57,6 +60,9 @@ class Cache {
     }
     
     func CacheExists ( predicate: Predicate<OrdoYear> ) throws -> Bool {
+        if UserDefaults.standard.string ( forKey: Self.dataRevisionKey ) != Self.dataRevision {
+            return false
+        }
         if let version = UserDefaults.standard.string ( forKey: "version" ) {
             print ( "Version: \(version)" )
             if !version.isEmpty && version == Bundle.main.infoDictionary? [ "CFBundleShortVersionString" ] as? String ?? "" {

@@ -12,7 +12,7 @@ struct SendEmail: View {
         Button {
             self.send_email ( )
         } label: {
-            Text ( "Report an Error or Make a Comment" )
+            Text ( "Write to us" )
         }
     }
 

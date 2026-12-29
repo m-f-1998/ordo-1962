@@ -34,11 +34,9 @@ struct CommonView: View {
                 InfoView ( )
                     .opacity ( tabStateHanlder.selected == 2 ? 1 : 0 )
                     .allowsHitTesting ( tabStateHanlder.selected == 2 )
-                if let currentYear = activeData.GetYear ( ) {
-                    Settings ( current_ordo: currentYear )
-                        .opacity ( tabStateHanlder.selected == 3 ? 1 : 0 )
-                        .allowsHitTesting ( tabStateHanlder.selected == 3 )
-                }
+                Settings ( )
+                    .opacity ( tabStateHanlder.selected == 3 ? 1 : 0 )
+                    .allowsHitTesting ( tabStateHanlder.selected == 3 )
             }
             .frame ( maxWidth: .infinity, maxHeight: .infinity )
             
@@ -48,5 +46,11 @@ struct CommonView: View {
             }
         }
         .animation ( .easeInOut ( duration: 0.25 ), value: tabStateHanlder.isSearching )
+        .onAppear {
+            TodayMassScheduler.refresh ( using: activeData )
+        }
+        .onReceive ( NotificationCenter.default.publisher ( for: UIApplication.didBecomeActiveNotification ) ) { _ in
+            TodayMassScheduler.refresh ( using: activeData )
+        }
     }
 }

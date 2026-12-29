@@ -22,6 +22,7 @@ class API {
 
     @MainActor
     func UpdateCache ( ) async throws {
+        try cache.DeleteAll ( )
         let locale = try await LocaleRequest ( )
         let votives = try await VotiveRequest ( )
         self.activeData.SetDownload ( download: 40 )
@@ -37,6 +38,7 @@ class API {
         cache.Save ( )
         let version = Bundle.main.infoDictionary? [ "CFBundleShortVersionString" ] as? String ?? ""
         UserDefaults.standard.set ( version, forKey: "version" )
+        UserDefaults.standard.set ( Cache.dataRevision, forKey: Cache.dataRevisionKey )
         self.activeData.SetSuccess ( ordo: ordo, locale: locale, prayers: prayers, votives: votives )
         WidgetCenter.shared.reloadAllTimelines ( )
     }

@@ -6,25 +6,15 @@
 //
 
 import SwiftUI
-import AlertToast
 import UserNotifications
 
 class LocalPushNoifications {
-    var status: AlertViewModel
-
-    init ( status: AlertViewModel ) {
-        self.status = status
-    }
-    
     private func CheckNotificationSettings ( result: @escaping ( Bool ) -> Void ) {
         let center = UNUserNotificationCenter.current ( )
         center.getNotificationSettings { prev in
             let notDetermined = prev.authorizationStatus == .notDetermined
             center.requestAuthorization ( options: [ .alert, .badge, .sound ], completionHandler: { ( granted, error ) in
                 if error != nil {
-                    DispatchQueue.main.async {
-                        self.status.alertToast = AlertToast ( type: .error ( .red ), title: "An Error Occurred" )
-                    }
                     DispatchQueue.main.async { result ( false ) }
                 } else if granted {
                     result ( true )
@@ -49,14 +39,10 @@ class LocalPushNoifications {
         center.add ( request ) { ( error : Error? ) in
             if let theError = error {
                 DispatchQueue.main.async {
-                    self.status.alertToast = AlertToast ( type: .error ( .red ), title: "An Error Occurred" )
                     print ( theError.localizedDescription )
                 }
                 action ( false )
             } else {
-                DispatchQueue.main.async {
-                    self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "Notification Set" )
-                }
                 action ( true )
             }
         }

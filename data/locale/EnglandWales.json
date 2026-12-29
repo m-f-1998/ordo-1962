@@ -2,15 +2,27 @@
   "location": "England & Wales",
   "locale": {
     "dioceses": [
-      "All Dioceses"
+      "All Dioceses",
+      "Birmingham",
+      "Brentwood",
+      "Clifton",
+      "Hexham and Newcastle",
+      "Lancaster",
+      "Leeds",
+      "Liverpool",
+      "Menevia",
+      "Middlesbrough",
+      "Northampton",
+      "Nottingham",
+      "Plymouth",
+      "Portsmouth",
+      "Salford",
+      "Shrewsbury",
+      "Southwark",
+      "Westminster"
     ],
     "locale": {
       "All Dioceses": [
-        {
-          "date": "12 Mar",
-          "title": "St Gregory",
-          "colors": "w"
-        },
         {
           "date": "23 Apr",
           "title": "St George",
@@ -22,13 +34,8 @@
           "colors": "r"
         },
         {
-          "date": "26 May",
+          "date": "28 May",
           "title": "St Augustine of Canterbury",
-          "colors": "w"
-        },
-        {
-          "date": "27 May",
-          "title": "St Bede the Venerable",
           "colors": "w"
         },
         {
@@ -49,6 +56,1515 @@
         {
           "date": "29 Dec",
           "title": "St Thomas of Canterbury",
+          "colors": "r"
+        }
+      ],
+      "Westminster": [
+        {
+          "date": "3 Feb",
+          "title": "St Laurence of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "25 Feb",
+          "title": "St Ethelbert of Kent",
+          "colors": "w"
+        },
+        {
+          "date": "1 Mar",
+          "title": "St David",
+          "colors": "w"
+        },
+        {
+          "date": "3 Apr",
+          "title": "St Richard of Chichester",
+          "colors": "w"
+        },
+        {
+          "date": "17 Apr",
+          "title": "St Stephen Harding",
+          "colors": "w"
+        },
+        {
+          "date": "19 Apr",
+          "title": "St Alphege",
+          "colors": "r"
+        },
+        {
+          "date": "24 Apr",
+          "title": "St Mellitus",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "Bl Carthusian Martyrs",
+          "colors": "r"
+        },
+        {
+          "date": "13 May",
+          "title": "St Erconwald",
+          "colors": "w"
+        },
+        {
+          "date": "14 May",
+          "title": "Bl Richard Reynolds",
+          "colors": "r"
+        },
+        {
+          "date": "19 May",
+          "title": "St Dunstan",
+          "colors": "w"
+        },
+        {
+          "date": "28 May",
+          "title": "Bl Margaret Pole",
+          "colors": "r"
+        },
+        {
+          "date": "30 May",
+          "title": "St Eleutherius",
+          "colors": "r"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Etheldreda",
+          "colors": "w"
+        },
+        {
+          "date": "28 Jun",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "8 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Germanus of Auxerre",
+          "colors": "w"
+        },
+        {
+          "date": "19 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "22 Oct",
+          "title": "St Thomas of Hereford",
+          "colors": "w"
+        },
+        {
+          "date": "29 Oct",
+          "title": "Bl Martyrs of Douai College",
+          "colors": "r"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hugh of Lincoln",
+          "colors": "w"
+        },
+        {
+          "date": "20 Nov",
+          "title": "St Edmund the Martyr",
+          "colors": "w"
+        },
+        {
+          "date": "29 Nov",
+          "title": "Bl Cuthbert Mayne",
+          "colors": "r"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl Richard Whiting and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "4 Dec",
+          "title": "St Osmund",
+          "colors": "w"
+        }
+      ],
+      "Birmingham": [
+        {
+          "date": "19 Jan",
+          "title": "St Wulstan",
+          "colors": "w"
+        },
+        {
+          "date": "3 Feb",
+          "title": "St Werburgh",
+          "colors": "w"
+        },
+        {
+          "date": "28 Feb",
+          "title": "St Oswald of Worcester",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "13 Mar",
+          "title": "Bl Agnellus of Pisa",
+          "colors": "w"
+        },
+        {
+          "date": "30 Mar",
+          "title": "St Osburga",
+          "colors": "w"
+        },
+        {
+          "date": "3 Apr",
+          "title": "St Richard of Chichester",
+          "colors": "w"
+        },
+        {
+          "date": "16 May",
+          "title": "St Simon Stock",
+          "colors": "w"
+        },
+        {
+          "date": "19 May",
+          "title": "St Dunstan",
+          "colors": "w"
+        },
+        {
+          "date": "28 May",
+          "title": "Bl Margaret Pole",
+          "colors": "r"
+        },
+        {
+          "date": "19 Jun",
+          "title": "Bl Sebastian Newdigate and Humphrey Middlemore",
+          "colors": "r"
+        },
+        {
+          "date": "21 Jun",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Etheldreda",
+          "colors": "w"
+        },
+        {
+          "date": "7 Jul",
+          "title": "St Hedda",
+          "colors": "w"
+        },
+        {
+          "date": "11 Jul",
+          "title": "Bl Adrian Fortescue",
+          "colors": "r"
+        },
+        {
+          "date": "17 Jul",
+          "title": "St Kenelm",
+          "colors": "r"
+        },
+        {
+          "date": "26 Aug",
+          "title": "Bl John Wall",
+          "colors": "r"
+        },
+        {
+          "date": "1 Sep",
+          "title": "St Giles",
+          "colors": "w"
+        },
+        {
+          "date": "3 Oct",
+          "title": "St Thomas of Hereford",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "19 Oct",
+          "title": "St Frideswide",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hugh of Lincoln",
+          "colors": "w"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl Martyrs of Oxford University",
+          "colors": "r"
+        },
+        {
+          "date": "5 Dec",
+          "title": "St Birinus",
+          "colors": "w"
+        },
+        {
+          "date": "30 Dec",
+          "title": "St Egwin",
+          "colors": "w"
+        }
+      ],
+      "Liverpool": [
+        {
+          "date": "14 Jan",
+          "title": "St Kentigern",
+          "colors": "w"
+        },
+        {
+          "date": "19 Jan",
+          "title": "St Benedict Biscop",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "3 Mar",
+          "title": "St Aelred of Rievaulx",
+          "colors": "w"
+        },
+        {
+          "date": "20 Mar",
+          "title": "St Cuthbert",
+          "colors": "w"
+        },
+        {
+          "date": "27 Apr",
+          "title": "St Maughold",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Etheldreda",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "18 Aug",
+          "title": "St Helen",
+          "colors": "w"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "25 Oct",
+          "title": "St John of Beverley",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "29 Nov",
+          "title": "Bl Cuthbert Mayne",
+          "colors": "r"
+        }
+      ],
+      "Southwark": [
+        {
+          "date": "12 Jan",
+          "title": "St Benedict Biscop",
+          "colors": "w"
+        },
+        {
+          "date": "3 Feb",
+          "title": "St Laurence of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "25 Feb",
+          "title": "St Ethelbert of Kent",
+          "colors": "w"
+        },
+        {
+          "date": "3 Apr",
+          "title": "St Richard of Chichester",
+          "colors": "w"
+        },
+        {
+          "date": "19 Apr",
+          "title": "St Alphege",
+          "colors": "r"
+        },
+        {
+          "date": "24 Apr",
+          "title": "St Mellitus",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "St Erconwald",
+          "colors": "w"
+        },
+        {
+          "date": "16 May",
+          "title": "St Simon Stock",
+          "colors": "w"
+        },
+        {
+          "date": "19 May",
+          "title": "St Dunstan",
+          "colors": "w"
+        },
+        {
+          "date": "28 May",
+          "title": "St Aldhelm",
+          "colors": "w"
+        },
+        {
+          "date": "15 Jul",
+          "title": "St Swithun",
+          "colors": "w"
+        },
+        {
+          "date": "19 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "30 Sep",
+          "title": "St Honorius of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "7 Nov",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "10 Nov",
+          "title": "St Justus of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        }
+      ],
+      "Brentwood": [
+        {
+          "date": "11 Feb",
+          "title": "The Apparition at Lourdes, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "11 Mar",
+          "title": "Bl John Larke",
+          "colors": "r"
+        },
+        {
+          "date": "3 Apr",
+          "title": "Bl John Payne",
+          "colors": "r"
+        },
+        {
+          "date": "24 Apr",
+          "title": "St Mellitus",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "Bl John Houghton",
+          "colors": "r"
+        },
+        {
+          "date": "13 May",
+          "title": "St Erconwald",
+          "colors": "w"
+        },
+        {
+          "date": "19 May",
+          "title": "St Dunstan",
+          "colors": "w"
+        },
+        {
+          "date": "21 May",
+          "title": "Bl John Haile",
+          "colors": "r"
+        },
+        {
+          "date": "28 May",
+          "title": "Bl Margaret Pole",
+          "colors": "r"
+        },
+        {
+          "date": "9 Jun",
+          "title": "Translation of St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "15 Jun",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "17 Jun",
+          "title": "St Botolph",
+          "colors": "w"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Alban",
+          "colors": "r"
+        },
+        {
+          "date": "18 Aug",
+          "title": "St Helen, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "1 Sep",
+          "title": "St Sebbi",
+          "colors": "w"
+        },
+        {
+          "date": "3 Sep",
+          "title": "Ss Hildelith and Cuthburga",
+          "colors": "w"
+        },
+        {
+          "date": "19 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Ethelburga of Barking",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl John Beche",
+          "colors": "r"
+        }
+      ],
+      "Clifton": [
+        {
+          "date": "19 Jan",
+          "title": "St Wulstan",
+          "colors": "w"
+        },
+        {
+          "date": "19 Apr",
+          "title": "St Alphege",
+          "colors": "r"
+        },
+        {
+          "date": "19 May",
+          "title": "St Dunstan",
+          "colors": "w"
+        },
+        {
+          "date": "25 May",
+          "title": "St Aldhelm",
+          "colors": "w"
+        },
+        {
+          "date": "28 May",
+          "title": "Bl Margaret Pole",
+          "colors": "r"
+        },
+        {
+          "date": "11 Jul",
+          "title": "Bl Oliver Plunket",
+          "colors": "r"
+        },
+        {
+          "date": "17 Jul",
+          "title": "St Kenelm",
+          "colors": "r"
+        },
+        {
+          "date": "16 Sep",
+          "title": "St Edith of Wilton",
+          "colors": "w"
+        },
+        {
+          "date": "8 Oct",
+          "title": "St Keyne",
+          "colors": "w"
+        },
+        {
+          "date": "16 Oct",
+          "title": "Dedication of the Consecrated Churches",
+          "colors": "w"
+        },
+        {
+          "date": "15 Nov",
+          "title": "Bl Richard Whiting and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hugh of Lincoln",
+          "colors": "w"
+        },
+        {
+          "date": "27 Nov",
+          "title": "St Congar",
+          "colors": "w"
+        },
+        {
+          "date": "4 Dec",
+          "title": "St Osmund",
+          "colors": "w"
+        }
+      ],
+      "Hexham and Newcastle": [
+        {
+          "date": "4 Feb",
+          "title": "Bl Thomas Plumtree and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "13 Feb",
+          "title": "St Benedict Biscop",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "3 Mar",
+          "title": "St Aelred of Rievaulx",
+          "colors": "w"
+        },
+        {
+          "date": "20 Mar",
+          "title": "St Cuthbert, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "24 Apr",
+          "title": "St Egbert",
+          "colors": "w"
+        },
+        {
+          "date": "6 May",
+          "title": "St Eadbert",
+          "colors": "w"
+        },
+        {
+          "date": "7 May",
+          "title": "St John of Beverley",
+          "colors": "w"
+        },
+        {
+          "date": "8 May",
+          "title": "The Blessed Virgin Mary, Mediatrix of All Graces",
+          "colors": "w"
+        },
+        {
+          "date": "27 May",
+          "title": "St Bede the Venerable",
+          "colors": "w"
+        },
+        {
+          "date": "7 Jun",
+          "title": "St Robert of Newminster",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Etheldreda",
+          "colors": "w"
+        },
+        {
+          "date": "9 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "21 Aug",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "26 Aug",
+          "title": "Bl Thomas Percy",
+          "colors": "r"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "4 Sep",
+          "title": "Translation of St Cuthbert",
+          "colors": "w"
+        },
+        {
+          "date": "16 Sep",
+          "title": "St Ninian",
+          "colors": "w"
+        },
+        {
+          "date": "19 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "30 Oct",
+          "title": "Bl Martyrs of Douai College",
+          "colors": "r"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "7 Nov",
+          "title": "St Willibrord",
+          "colors": "w"
+        }
+      ],
+      "Lancaster": [
+        {
+          "date": "19 Jan",
+          "title": "St Kentigern",
+          "colors": "w"
+        },
+        {
+          "date": "11 Feb",
+          "title": "The Apparition at Lourdes, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "17 Feb",
+          "title": "St Finan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "20 Mar",
+          "title": "St Cuthbert",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "9 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "6 Sep",
+          "title": "St Bega",
+          "colors": "w"
+        },
+        {
+          "date": "16 Sep",
+          "title": "St Ninian",
+          "colors": "w"
+        },
+        {
+          "date": "26 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "26 Oct",
+          "title": "St Eata",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "29 Nov",
+          "title": "Bl Cuthbert Mayne",
+          "colors": "r"
+        }
+      ],
+      "Leeds": [
+        {
+          "date": "29 Jan",
+          "title": "St Francis de Sales, secondary patron",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "8 May",
+          "title": "The Blessed Virgin Mary, Mediatrix of All Graces",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "Bl John Rochester, James Walworth and Companions",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "27 Jun",
+          "title": "Our Lady of Perpetual Help, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "26 Aug",
+          "title": "Bl Thomas Percy",
+          "colors": "r"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "25 Oct",
+          "title": "St John of Beverley",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        }
+      ],
+      "Middlesbrough": [
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "3 Mar",
+          "title": "St Aelred of Rievaulx",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "Bl John Rochester, James Walworth and Companions",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "27 Jun",
+          "title": "Our Lady of Perpetual Help, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "9 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "26 Aug",
+          "title": "Bl Thomas Percy",
+          "colors": "r"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "6 Sep",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "21 Oct",
+          "title": "St John of Bridlington",
+          "colors": "w"
+        },
+        {
+          "date": "25 Oct",
+          "title": "St John of Beverley",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hilda",
+          "colors": "w"
+        },
+        {
+          "date": "10 Dec",
+          "title": "Translation of the Holy House of Loreto",
+          "colors": "w"
+        }
+      ],
+      "Northampton": [
+        {
+          "date": "16 Jan",
+          "title": "St Fursey",
+          "colors": "w"
+        },
+        {
+          "date": "19 Jan",
+          "title": "St Wulstan",
+          "colors": "w"
+        },
+        {
+          "date": "16 Feb",
+          "title": "St Gilbert of Sempringham",
+          "colors": "w"
+        },
+        {
+          "date": "26 Feb",
+          "title": "St Ethelbert of Kent",
+          "colors": "w"
+        },
+        {
+          "date": "8 Mar",
+          "title": "St Felix of Dunwich",
+          "colors": "w"
+        },
+        {
+          "date": "2 Apr",
+          "title": "Bl John Payne",
+          "colors": "r"
+        },
+        {
+          "date": "16 May",
+          "title": "St Simon Stock",
+          "colors": "w"
+        },
+        {
+          "date": "20 May",
+          "title": "St Ethelbert of East Anglia",
+          "colors": "r"
+        },
+        {
+          "date": "17 Jun",
+          "title": "St Botolph",
+          "colors": "w"
+        },
+        {
+          "date": "23 Jun",
+          "title": "St Etheldreda",
+          "colors": "w"
+        },
+        {
+          "date": "30 Jul",
+          "title": "Bl Everard Hanse",
+          "colors": "r"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hugh of Lincoln",
+          "colors": "w"
+        },
+        {
+          "date": "20 Nov",
+          "title": "St Edmund the Martyr",
+          "colors": "w"
+        },
+        {
+          "date": "29 Nov",
+          "title": "Bl Cuthbert Mayne",
+          "colors": "r"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl Edmund Campion and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "29 Dec",
+          "title": "St Thomas of Canterbury, principal patron",
+          "colors": "w"
+        }
+      ],
+      "Nottingham": [
+        {
+          "date": "16 Feb",
+          "title": "St Gilbert of Sempringham",
+          "colors": "w"
+        },
+        {
+          "date": "24 Feb",
+          "title": "St Ethelbert of Kent",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "3 Mar",
+          "title": "St Aelred of Rievaulx",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "17 Jun",
+          "title": "St Botolph",
+          "colors": "w"
+        },
+        {
+          "date": "5 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "27 Aug",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "1 Sep",
+          "title": "Bl Hugh More",
+          "colors": "r"
+        },
+        {
+          "date": "30 Sep",
+          "title": "St Honorius of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "10 Oct",
+          "title": "St Paulinus of York",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "17 Nov",
+          "title": "St Hugh of Lincoln, secondary patron",
+          "colors": "w"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl Ralph Sherwin",
+          "colors": "r"
+        }
+      ],
+      "Plymouth": [
+        {
+          "date": "25 Feb",
+          "title": "St Walburga",
+          "colors": "w"
+        },
+        {
+          "date": "18 Mar",
+          "title": "St Edward the Martyr",
+          "colors": "r"
+        },
+        {
+          "date": "28 Mar",
+          "title": "St Stephen Harding",
+          "colors": "w"
+        },
+        {
+          "date": "25 May",
+          "title": "St Aldhelm",
+          "colors": "w"
+        },
+        {
+          "date": "5 Jun",
+          "title": "St Boniface, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "7 Jun",
+          "title": "St Willibald",
+          "colors": "w"
+        },
+        {
+          "date": "4 Jul",
+          "title": "Bl John Cornelius and Companions, and Hugh Green",
+          "colors": "r"
+        },
+        {
+          "date": "30 Jul",
+          "title": "St Germanus of Auxerre",
+          "colors": "w"
+        },
+        {
+          "date": "22 Sep",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "29 Nov",
+          "title": "Bl Cuthbert Mayne",
+          "colors": "r"
+        },
+        {
+          "date": "4 Dec",
+          "title": "St Osmund",
+          "colors": "w"
+        }
+      ],
+      "Portsmouth": [
+        {
+          "date": "1 Feb",
+          "title": "St Brigid of Kildare",
+          "colors": "w"
+        },
+        {
+          "date": "1 Mar",
+          "title": "St David",
+          "colors": "w"
+        },
+        {
+          "date": "29 Mar",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "19 Apr",
+          "title": "St Alphege",
+          "colors": "r"
+        },
+        {
+          "date": "28 May",
+          "title": "Bl Margaret Pole",
+          "colors": "r"
+        },
+        {
+          "date": "30 May",
+          "title": "St Eleutherius",
+          "colors": "r"
+        },
+        {
+          "date": "9 Jun",
+          "title": "Translation of St Edmund of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "15 Jul",
+          "title": "St Swithun",
+          "colors": "w"
+        },
+        {
+          "date": "16 Jul",
+          "title": "St Helier",
+          "colors": "r"
+        },
+        {
+          "date": "31 Jul",
+          "title": "St Germanus of Auxerre",
+          "colors": "w"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "13 Sep",
+          "title": "Dedication of the Consecrated Churches",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "24 Oct",
+          "title": "St Magloire",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "14 Nov",
+          "title": "Bl Hugh Cook of Faringdon and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "1 Dec",
+          "title": "Bl Edmund Campion and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "5 Dec",
+          "title": "St Birinus",
+          "colors": "w"
+        }
+      ],
+      "Salford": [
+        {
+          "date": "14 Jan",
+          "title": "St Kentigern",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "8 Jun",
+          "title": "St William of York",
+          "colors": "w"
+        },
+        {
+          "date": "14 Jun",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "16 Jul",
+          "title": "Our Lady of Mount Carmel, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "18 Aug",
+          "title": "St Helen",
+          "colors": "w"
+        },
+        {
+          "date": "19 Sep",
+          "title": "St Theodore of Canterbury",
+          "colors": "w"
+        },
+        {
+          "date": "5 Oct",
+          "title": "St Thomas of Hereford",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        }
+      ],
+      "Shrewsbury": [
+        {
+          "date": "3 Feb",
+          "title": "St Werburgh",
+          "colors": "w"
+        },
+        {
+          "date": "23 Feb",
+          "title": "St Milburga",
+          "colors": "w"
+        },
+        {
+          "date": "2 Mar",
+          "title": "St Chad",
+          "colors": "w"
+        },
+        {
+          "date": "20 Mar",
+          "title": "St Cuthbert",
+          "colors": "w"
+        },
+        {
+          "date": "21 May",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "9 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "3 Oct",
+          "title": "St Thomas of Hereford",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Wilfrid",
+          "colors": "w"
+        },
+        {
+          "date": "3 Nov",
+          "title": "St Winefride",
+          "colors": "r"
+        },
+        {
+          "date": "16 Nov",
+          "title": "St Edmund of Canterbury",
+          "colors": "w"
+        }
+      ],
+      "Menevia": [
+        {
+          "date": "14 Jan",
+          "title": "St Kentigern",
+          "colors": "w"
+        },
+        {
+          "date": "1 Feb",
+          "title": "St Brigid",
+          "colors": "w"
+        },
+        {
+          "date": "1 Mar",
+          "title": "St David, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "17 Mar",
+          "title": "St Patrick",
+          "colors": "w"
+        },
+        {
+          "date": "21 Apr",
+          "title": "St Beuno",
+          "colors": "w"
+        },
+        {
+          "date": "11 May",
+          "title": "St Asaph",
+          "colors": "w"
+        },
+        {
+          "date": "24 May",
+          "title": "Our Lady, Help of Christians",
+          "colors": "w"
+        },
+        {
+          "date": "1 Jun",
+          "title": "Our Lady, Mediatrix of All Graces",
+          "colors": "w"
+        },
+        {
+          "date": "17 Jul",
+          "title": "Our Lady in Porticu",
+          "colors": "w"
+        },
+        {
+          "date": "30 Jul",
+          "title": "Bl Edward Powell and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "3 Aug",
+          "title": "St Germanus",
+          "colors": "w"
+        },
+        {
+          "date": "11 Sep",
+          "title": "St Deiniol",
+          "colors": "w"
+        },
+        {
+          "date": "15 Sep",
+          "title": "Our Lady of Sorrows, titular of the cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "25 Sep",
+          "title": "St Cadoc",
+          "colors": "r"
+        },
+        {
+          "date": "17 Oct",
+          "title": "St Richard Gwyn",
+          "colors": "r"
+        },
+        {
+          "date": "3 Nov",
+          "title": "St Winefride",
+          "colors": "r"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "7 Nov",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        },
+        {
+          "date": "10 Dec",
+          "title": "St John Roberts",
           "colors": "r"
         }
       ]

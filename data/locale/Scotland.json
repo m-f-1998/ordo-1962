@@ -2,7 +2,13 @@
   "location": "Scotland",
   "locale": {
     "dioceses": [
-      "All Dioceses"
+      "All Dioceses",
+      "Aberdeen",
+      "Argyll and the Isles",
+      "Dunkeld",
+      "Galloway",
+      "Glasgow",
+      "St Andrews and Edinburgh"
     ],
     "locale": {
       "All Dioceses": [
@@ -39,6 +45,203 @@
         {
           "date": "16 Nov",
           "title": "St Margaret, Patroness of Scotland",
+          "colors": "w"
+        }
+      ],
+      "Glasgow": [
+        {
+          "date": "14 Jan",
+          "title": "St Kentigern, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "17 Mar",
+          "title": "St Patrick, secondary patron",
+          "colors": "w"
+        },
+        {
+          "date": "22 Dec",
+          "title": "Dedication of the Cathedral",
+          "colors": "w"
+        }
+      ],
+      "St Andrews and Edinburgh": [
+        {
+          "date": "20 Mar",
+          "title": "St Cuthbert",
+          "colors": "w"
+        },
+        {
+          "date": "9 May",
+          "title": "Translation of St Andrew",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Blane",
+          "colors": "w"
+        },
+        {
+          "date": "1 Sep",
+          "title": "St Giles",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Canice",
+          "colors": "w"
+        }
+      ],
+      "Aberdeen": [
+        {
+          "date": "19 Jan",
+          "title": "St Nathalan",
+          "colors": "w"
+        },
+        {
+          "date": "8 Mar",
+          "title": "St Duthac",
+          "colors": "w"
+        },
+        {
+          "date": "16 Apr",
+          "title": "St Magnus of Orkney",
+          "colors": "r"
+        },
+        {
+          "date": "21 Apr",
+          "title": "St Maelrubha",
+          "colors": "w"
+        },
+        {
+          "date": "7 Jul",
+          "title": "St Palladius",
+          "colors": "w"
+        },
+        {
+          "date": "9 Jul",
+          "title": "Our Lady of Aberdeen, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "11 Jul",
+          "title": "St Drostan",
+          "colors": "w"
+        },
+        {
+          "date": "13 Oct",
+          "title": "St Comgan",
+          "colors": "w"
+        },
+        {
+          "date": "26 Oct",
+          "title": "St Bean",
+          "colors": "w"
+        },
+        {
+          "date": "12 Nov",
+          "title": "St Machar",
+          "colors": "w"
+        },
+        {
+          "date": "27 Nov",
+          "title": "St Fergus",
+          "colors": "w"
+        }
+      ],
+      "Argyll and the Isles": [
+        {
+          "date": "17 Feb",
+          "title": "St Finan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "18 Feb",
+          "title": "St Colman of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "11 Mar",
+          "title": "St Constantine of Scotland",
+          "colors": "r"
+        },
+        {
+          "date": "17 Apr",
+          "title": "St Donnan and Companions",
+          "colors": "r"
+        },
+        {
+          "date": "24 Apr",
+          "title": "St Egbert",
+          "colors": "w"
+        },
+        {
+          "date": "9 Jun",
+          "title": "St Columba, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "25 Jun",
+          "title": "St Moluag",
+          "colors": "w"
+        },
+        {
+          "date": "11 Jul",
+          "title": "St Drostan",
+          "colors": "w"
+        },
+        {
+          "date": "9 Aug",
+          "title": "St Oswald of Northumbria",
+          "colors": "r"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Blane",
+          "colors": "w"
+        },
+        {
+          "date": "31 Aug",
+          "title": "St Aidan of Lindisfarne",
+          "colors": "w"
+        },
+        {
+          "date": "23 Sep",
+          "title": "St Adamnan",
+          "colors": "w"
+        },
+        {
+          "date": "12 Oct",
+          "title": "St Canice",
+          "colors": "w"
+        }
+      ],
+      "Dunkeld": [
+        {
+          "date": "19 Jan",
+          "title": "St Fillan",
+          "colors": "w"
+        },
+        {
+          "date": "9 Jun",
+          "title": "St Columba, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Blane",
+          "colors": "w"
+        },
+        {
+          "date": "27 Nov",
+          "title": "St Fergus",
+          "colors": "w"
+        }
+      ],
+      "Galloway": [
+        {
+          "date": "16 Sep",
+          "title": "St Ninian, principal patron",
           "colors": "w"
         }
       ]

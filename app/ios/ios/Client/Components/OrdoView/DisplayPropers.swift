@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 import OrderedCollections
 
 struct DisplayPropers: View {
@@ -24,6 +25,7 @@ struct DisplayPropers: View {
     @State private var phaseAlso = LanguageColumnPhase.ready
     @State private var sheetAlso = false
     @State private var machineChoices: [ LanguageChoice ] = [ ]
+    @State private var pageScroll = PageScroll ( )
 
     init ( celebrations: [ CelebrationData ] ) {
         self.celebrations = celebrations
@@ -450,7 +452,7 @@ struct DisplayPropers: View {
             Menu {
                 ForEach ( Array ( shownPropers.keys ), id: \.self ) { title in
                     Button {
-                        scroll.scrollTo ( title, anchor: .top )
+                        pageScroll.jump ( scroll, to: title )
                     } label: {
                         Text ( title )
                     }
@@ -608,6 +610,7 @@ struct DisplayPropers: View {
                     .padding ( .bottom, celebrations.count > 1 ? 80 : 40 )
                 }
                 .multilineTextAlignment ( .leading )
+                .background ( PageScrollFinder ( page: pageScroll ) )
                 .toolbar {
                     ToolbarItem ( placement: .automatic ) {
                         Toolbar ( scroll: proxy )
@@ -662,5 +665,77 @@ struct DisplayPropers: View {
         .onChange ( of: installSignature ) { _, _ in
             noteIfMissing ( )
         }
+    }
+}
+
+/// Holds the scroll view of the page that is on screen, so a Go To jump can stop a coasting scroll first.
+final class PageScroll {
+    weak var view: UIScrollView?
+
+    /// SwiftUI ignores scrollTo while the page is still moving. Stop that movement, then jump.
+    func jump ( _ proxy: ScrollViewProxy, to id: String, anchor: UnitPoint = .top, animated: Bool = false ) {
+        let root = view?.window ?? view
+        let moving = root.flatMap { Self.movingScroll ( in: $0 ) } ?? view
+        if let moving, moving.isDragging || moving.isDecelerating {
+            moving.setContentOffset ( moving.contentOffset, animated: false )
+        }
+        DispatchQueue.main.async {
+            if animated {
+                withAnimation {
+                    proxy.scrollTo ( id, anchor: anchor )
+                }
+            } else {
+                var transaction = Transaction ( )
+                transaction.disablesAnimations = true
+                withTransaction ( transaction ) {
+                    proxy.scrollTo ( id, anchor: anchor )
+                }
+            }
+        }
+    }
+
+    private static func movingScroll ( in view: UIView ) -> UIScrollView? {
+        if let scroll = view as? UIScrollView, scroll.isDragging || scroll.isDecelerating {
+            return scroll
+        }
+        for child in view.subviews {
+            if let found = movingScroll ( in: child ) { return found }
+        }
+        return nil
+    }
+}
+
+struct PageScrollFinder: UIViewRepresentable {
+    let page: PageScroll
+
+    func makeUIView ( context: Context ) -> UIView {
+        let view = UIView ( frame: .zero )
+        view.isUserInteractionEnabled = false
+        view.backgroundColor = .clear
+        return view
+    }
+
+    func updateUIView ( _ uiView: UIView, context: Context ) {
+        DispatchQueue.main.async {
+            self.page.view = Self.scrollView ( from: uiView ) ?? Self.firstScroll ( in: uiView.window )
+        }
+    }
+
+    private static func scrollView ( from view: UIView ) -> UIScrollView? {
+        var current: UIView? = view
+        while let node = current {
+            if let scroll = node as? UIScrollView { return scroll }
+            current = node.superview
+        }
+        return nil
+    }
+
+    private static func firstScroll ( in view: UIView? ) -> UIScrollView? {
+        guard let view else { return nil }
+        if let scroll = view as? UIScrollView { return scroll }
+        for child in view.subviews {
+            if let found = firstScroll ( in: child ) { return found }
+        }
+        return nil
     }
 }

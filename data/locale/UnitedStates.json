@@ -3,7 +3,27 @@
   "locale": {
     "dioceses": [
       "All Dioceses",
-      "In Certain Dioceses"
+      "Atlanta",
+      "Brooklyn",
+      "Helena",
+      "Kansas City-Saint Joseph",
+      "Lafayette",
+      "Los Angeles",
+      "Monterey-Fresno",
+      "Natchez-Jackson",
+      "New Orleans",
+      "Portland (Maine)",
+      "Sacramento",
+      "Salt Lake City",
+      "Salina",
+      "San Antonio",
+      "San Diego",
+      "San Francisco",
+      "Santa Fe",
+      "Savannah",
+      "St Cloud",
+      "St Louis",
+      "Tucson"
     ],
     "locale": {
       "All Dioceses": [
@@ -46,6 +66,26 @@
           "date": "13 Nov",
           "title": "St Frances Xavier Cabrini",
           "colors": "w"
+        },
+        {
+          "date": "5 Feb",
+          "title": "St Philip of Jesus",
+          "colors": "r"
+        },
+        {
+          "date": "27 Apr",
+          "title": "St Turibius of Mogrovejo",
+          "colors": "w"
+        },
+        {
+          "date": "24 Jul",
+          "title": "St Francis Solanus",
+          "colors": "w"
+        },
+        {
+          "date": "26 Sep",
+          "title": "Ss Isaac Jogues, Jean de Brebeuf and Companions",
+          "colors": "r"
         }
       ],
       "In Certain Dioceses": [
@@ -97,6 +137,268 @@
         {
           "date": "27 Nov",
           "title": "St Virgilius",
+          "colors": "w"
+        }
+      ],
+      "Los Angeles": [
+        {
+          "date": "22 May",
+          "title": "St Rita of Cascia",
+          "colors": "w"
+        },
+        {
+          "date": "23 May",
+          "title": "St John Baptist de Rossi",
+          "colors": "w"
+        },
+        {
+          "date": "4 Jul",
+          "title": "Commemoration of All Holy Popes",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Emygdius",
+          "colors": "r"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        },
+        {
+          "date": "12 Dec",
+          "title": "Our Lady of Guadalupe, principal patron",
+          "colors": "w"
+        },
+        {
+          "date": "1 Sep",
+          "title": "St Vibiana, titular of the cathedral",
+          "colors": "r"
+        }
+      ],
+      "San Diego": [
+        {
+          "date": "22 May",
+          "title": "St Rita of Cascia",
+          "colors": "w"
+        },
+        {
+          "date": "23 May",
+          "title": "St John Baptist de Rossi",
+          "colors": "w"
+        },
+        {
+          "date": "4 Jul",
+          "title": "Commemoration of All Holy Popes",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Emygdius",
+          "colors": "r"
+        },
+        {
+          "date": "5 Nov",
+          "title": "The Holy Relics",
+          "colors": "r"
+        }
+      ],
+      "Monterey-Fresno": [
+        {
+          "date": "9 Jun",
+          "title": "St Columba",
+          "colors": "w"
+        },
+        {
+          "date": "11 Aug",
+          "title": "St Emygdius",
+          "colors": "r"
+        },
+        {
+          "date": "3 Oct",
+          "title": "St Therese of the Child Jesus, principal patron",
+          "colors": "w"
+        }
+      ],
+      "Atlanta": [
+        {
+          "date": "27 Jun",
+          "title": "Our Lady of Perpetual Succor",
+          "colors": "w"
+        }
+      ],
+      "Brooklyn": [
+        {
+          "date": "26 Apr",
+          "title": "Our Lady of Good Counsel",
+          "colors": "w"
+        },
+        {
+          "date": "4 Jul",
+          "title": "Commemoration of All Holy Popes",
+          "colors": "w"
+        },
+        {
+          "date": "27 Nov",
+          "title": "Our Lady of the Miraculous Medal",
+          "colors": "w"
+        }
+      ],
+      "Helena": [
+        {
+          "date": "11 Aug",
+          "title": "St Philomena",
+          "colors": "r"
+        },
+        {
+          "date": "18 Aug",
+          "title": "St Helena, titular of the cathedral",
+          "colors": "w"
+        }
+      ],
+      "Kansas City-Saint Joseph": [
+        {
+          "date": "16 Jun",
+          "title": "St John Francis Regis",
+          "colors": "w"
+        }
+      ],
+      "Lafayette": [
+        {
+          "date": "15 Jan",
+          "title": "Our Lady of Prompt Succor, principal patroness",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "Bl Martin Porres",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "Natchez-Jackson": [
+        {
+          "date": "15 Jan",
+          "title": "Our Lady of Prompt Succor, principal patroness",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "Bl Martin Porres",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "New Orleans": [
+        {
+          "date": "15 Jan",
+          "title": "Our Lady of Prompt Succor, principal patroness",
+          "colors": "w"
+        },
+        {
+          "date": "5 Nov",
+          "title": "Bl Martin Porres",
+          "colors": "w"
+        },
+        {
+          "date": "16 Nov",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "Portland (Maine)": [
+        {
+          "date": "5 Apr",
+          "title": "Bl Juliana of Cornillon",
+          "colors": "w"
+        },
+        {
+          "date": "21 Oct",
+          "title": "St Ursula and Companions",
+          "colors": "r"
+        }
+      ],
+      "Sacramento": [
+        {
+          "date": "12 Dec",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "Salt Lake City": [
+        {
+          "date": "15 Mar",
+          "title": "St Louise de Marillac",
+          "colors": "w"
+        }
+      ],
+      "Salina": [
+        {
+          "date": "27 Jun",
+          "title": "Our Lady of Perpetual Succor",
+          "colors": "w"
+        }
+      ],
+      "San Antonio": [
+        {
+          "date": "30 May",
+          "title": "St Ferdinand",
+          "colors": "w"
+        }
+      ],
+      "San Francisco": [
+        {
+          "date": "11 Aug",
+          "title": "St Emygdius",
+          "colors": "r"
+        },
+        {
+          "date": "12 Dec",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "Santa Fe": [
+        {
+          "date": "12 Dec",
+          "title": "Our Lady of Guadalupe",
+          "colors": "w"
+        }
+      ],
+      "Savannah": [
+        {
+          "date": "27 Jun",
+          "title": "Our Lady of Perpetual Succor",
+          "colors": "w"
+        }
+      ],
+      "St Cloud": [
+        {
+          "date": "7 Sep",
+          "title": "St Cloud, patron of the diocese",
+          "colors": "w"
+        }
+      ],
+      "St Louis": [
+        {
+          "date": "17 Nov",
+          "title": "Bl Philippine Duchesne",
+          "colors": "w"
+        }
+      ],
+      "Tucson": [
+        {
+          "date": "12 Dec",
+          "title": "Our Lady of Guadalupe",
           "colors": "w"
         }
       ]

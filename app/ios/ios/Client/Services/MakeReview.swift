@@ -15,7 +15,7 @@ struct MakeReview: View {
         Button {
             self.requestReview ( )
         } label: {
-            Text ( "Leave a Review" )
+            Text ( "Rate the app" )
         }
     }
 }

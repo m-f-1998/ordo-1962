@@ -9,6 +9,9 @@ import SwiftUI
 
 struct OrdoRow: View {
     @Environment(\.colorScheme) var colorScheme
+    @Environment(ActiveData.self) private var activeData
+    @AppStorage(PlaceStore.placeKey) private var placeID = ""
+    @AppStorage(PlaceStore.dioceseKey) private var dioceseID = PlaceStore.allDioceses
     let feast: OrdoDay
     let year: String
 
@@ -20,6 +23,13 @@ struct OrdoRow: View {
     /// Colour of the season, kept even when the feast wears something else.
     private var seasonTheme: LiturgicalTheme {
         LiturgicalTheme ( season: feast.season )
+    }
+
+    /// A fixed-date feast of the chosen place. The Mass of the day is unchanged.
+    private var localLine: String? {
+        _ = placeID
+        _ = dioceseID
+        return PlaceStore.line ( for: feast, locale: activeData.locale )
     }
 
     var body: some View {
@@ -58,6 +68,13 @@ struct OrdoRow: View {
                 }
                 .frame ( maxWidth: .infinity, alignment: .leading )
                 .padding ( [ .top ], 4 )
+                if let localLine {
+                    Text ( localLine )
+                        .font ( .system ( size: 11 ) )
+                        .foregroundStyle ( .secondary )
+                        .fixedSize ( horizontal: false, vertical: true )
+                        .padding ( .top, 4 )
+                }
             }
             .frame ( maxWidth: .infinity, alignment: .leading )
         }

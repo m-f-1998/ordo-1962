@@ -180,6 +180,30 @@ final class TranslationCache: @unchecked Sendable {
         return tables [ language ]?.isEmpty == false
     }
 
+    func savedLanguages ( ) -> [ String ] {
+        let files = ( try? FileManager.default.contentsOfDirectory ( at: directory ( ), includingPropertiesForKeys: nil ) ) ?? [ ]
+        return files
+            .filter { $0.pathExtension == "json" }
+            .map { $0.deletingPathExtension ( ).lastPathComponent }
+            .sorted ( )
+    }
+
+    func remove ( language: String ) {
+        lock.lock ( )
+        tables [ language ] = nil
+        loaded.remove ( language )
+        lock.unlock ( )
+        try? FileManager.default.removeItem ( at: file ( for: language ) )
+    }
+
+    func removeAll ( ) {
+        lock.lock ( )
+        tables = [ : ]
+        loaded = [ ]
+        lock.unlock ( )
+        try? FileManager.default.removeItem ( at: directory ( ) )
+    }
+
     func store ( language: String, source: String, translation: String ) {
         lock.lock ( )
         load ( language )
@@ -574,6 +598,46 @@ private enum MachineLanguages {
         }
     }
 
+    /// Languages whose translation pack is on the phone. One engine often reports a downloaded language as merely supported, so both engines are asked, and in both directions.
+    static func installedPacks ( ) async -> [ LanguageChoice ] {
+        let english = Locale.Language ( identifier: "en" )
+        var availabilities = [ LanguageAvailability ( ) ]
+        if #available ( iOS 26.4, * ) {
+            availabilities = [
+                LanguageAvailability ( preferredStrategy: .lowLatency ),
+                LanguageAvailability ( preferredStrategy: .highFidelity )
+            ]
+        }
+        var byCode: [ String: LanguageChoice ] = [ : ]
+        func consider ( _ language: Locale.Language, availability: LanguageAvailability ) async {
+            let code = language.minimalIdentifier
+            if code == "en" || code.hasPrefix ( "en-" ) || code == "la" || code.hasPrefix ( "la-" ) { return }
+            if byCode [ code ] != nil { return }
+            let forward = await availability.status ( from: english, to: language )
+            let backward = forward == .installed ? forward : await availability.status ( from: language, to: english )
+            guard forward == .installed || backward == .installed else { return }
+            let name = ( Locale.current.localizedString ( forIdentifier: code ) ?? code ).localizedCapitalized
+            byCode [ code ] = LanguageChoice ( id: code, name: name, installed: true )
+        }
+        for availability in availabilities {
+            for language in await availability.supportedLanguages {
+                await consider ( language, availability: availability )
+            }
+            for identifier in Locale.preferredLanguages {
+                await consider ( Locale.Language ( identifier: identifier ), availability: availability )
+            }
+        }
+        try? await Task.sleep ( nanoseconds: 400_000_000 )
+        for availability in availabilities {
+            for language in await availability.supportedLanguages {
+                await consider ( language, availability: availability )
+            }
+        }
+        return byCode.values.sorted {
+            $0.name.localizedCaseInsensitiveCompare ( $1.name ) == .orderedAscending
+        }
+    }
+
     static func isInstalled ( _ code: String ) async -> Bool {
         let availability = LanguageAvailability ( )
         let target = Locale.Language ( identifier: code )
@@ -596,8 +660,19 @@ private enum MachineLanguages {
 }
 
 enum TranslationAvailability {
+    struct InstalledLanguage: Identifiable, Hashable {
+        let id: String
+        let name: String
+    }
+
     static func isInstalled ( _ code: String ) async -> Bool {
         guard #available ( iOS 18, * ) else { return false }
         return await MachineLanguages.isInstalled ( code )
+    }
+
+    static func installed ( ) async -> [ InstalledLanguage ] {
+        guard #available ( iOS 18, * ) else { return [ ] }
+        let found = await MachineLanguages.installedPacks ( )
+        return found.map { InstalledLanguage ( id: $0.id, name: $0.name ) }
     }
 }

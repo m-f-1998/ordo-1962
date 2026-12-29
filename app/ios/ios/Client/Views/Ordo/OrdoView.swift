@@ -145,9 +145,7 @@ struct OrdoView: View {
                     .onChange ( of: scrollTarget ) { _, id in
                         guard let id else { return }
                         DispatchQueue.main.asyncAfter ( deadline: .now ( ) + 0.1 ) {
-                            withAnimation {
-                                proxy.scrollTo ( id, anchor: .top )
-                            }
+                            proxy.scrollTo ( id, anchor: .top )
                         }
                     }
                     .navigationDestination ( item: $openedDay ) { day in

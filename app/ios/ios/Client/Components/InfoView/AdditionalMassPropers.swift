@@ -33,7 +33,7 @@ struct SectionHeader: View {
     
     var body: some View {
         Text ( title.uppercased ( ) )
-            .font ( .system ( size: 13, weight: .bold, design: .serif ) )
+            .font ( .system ( size: 13, weight: .bold ) )
             .foregroundStyle ( .red )
             .tracking ( 1.2 )
             .frame ( maxWidth: .infinity, alignment: .leading )
@@ -67,7 +67,7 @@ struct SleekVotiveRow: View {
         VStack ( alignment: .leading, spacing: 8 ) {
             HStack {
                 Text ( "CLASS \(mass.rank)" )
-                    .font ( .system ( size: 10, weight: .bold, design: .serif ) )
+                    .font ( .system ( size: 10, weight: .bold ) )
                     .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
                     .tracking ( 1.2 )
                 
@@ -94,12 +94,18 @@ struct SleekVotiveRow: View {
                 .background ( Color ( red: 0.65, green: 0.08, blue: 0.08 ).opacity ( 0.15 ) )
                 .padding ( .horizontal, 16 )
             
-            Text ( mass.title )
-                .font ( .system ( size: 14, weight: .semibold, design: .serif ) )
-                .foregroundStyle ( .primary )
-                .multilineTextAlignment ( .leading )
-                .padding ( .horizontal, 16 )
-                .padding ( .bottom, 14 )
+            HStack ( alignment: .firstTextBaseline, spacing: 8 ) {
+                Text ( mass.title )
+                    .font ( .system ( size: 14, weight: .semibold ) )
+                    .foregroundStyle ( .primary )
+                    .multilineTextAlignment ( .leading )
+                Spacer ( minLength: 8 )
+                Image ( systemName: "chevron.right" )
+                    .font ( .caption.weight ( .semibold ) )
+                    .foregroundStyle ( .secondary )
+            }
+            .padding ( .horizontal, 16 )
+            .padding ( .bottom, 14 )
         }
         .frame ( maxWidth: .infinity, alignment: .leading )
         .background ( Color ( .secondarySystemBackground ) )
