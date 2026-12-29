@@ -205,9 +205,11 @@ private struct CalendarExportSection: View {
                 }
                 .disabled ( working )
             }
-            if report.present {
-                Button ( "Remove from Calendar", role: .destructive ) {
+            if report.yearAdded {
+                Button ( role: .destructive ) {
                     confirmRemove = true
+                } label: {
+                    Text ( verbatim: "Remove \(year)" )
                 }
                 .disabled ( working )
             }
@@ -224,14 +226,16 @@ private struct CalendarExportSection: View {
             guard !id.isEmpty, !report.present, !working else { return }
             addOrUpdateYear ( )
         }
-        .confirmationDialog ( "Remove this calendar?", isPresented: $confirmRemove, titleVisibility: .visible ) {
-            Button ( "Remove from Calendar", role: .destructive ) {
-                calendar.remove ( )
+        .confirmationDialog ( "Remove \(String ( year ))?", isPresented: $confirmRemove, titleVisibility: .visible ) {
+            Button ( role: .destructive ) {
+                calendar.remove ( year: year )
                 Task { report = await calendar.inspect ( year: year ) }
+            } label: {
+                Text ( verbatim: "Remove \(year)" )
             }
             Button ( "Cancel", role: .cancel ) { }
         } message: {
-            Text ( "The liturgical calendar and the days this app added are deleted." )
+            Text ( verbatim: "The days this app added for \(year) are deleted. Other years stay." )
         }
     }
 
@@ -264,7 +268,7 @@ private struct CalendarExportSection: View {
         if !report.present, report.sources.count > 1, sourceID.isEmpty {
             return "Choose the account. The year is then saved into a new calendar there. One year is added at a time."
         }
-        return "Calendar needs full access. One year is added at a time. Update replaces a year already saved."
+        return "Calendar needs full access. One year is added at a time. Update replaces a year already saved. Remove takes off the year shown above."
     }
 
     private var chosenSource: String {

@@ -24,21 +24,11 @@ let sourcesEssay = InfoEssay (
     id: "Sources",
     title: "Sources of the texts",
     blocks: [
-        .heading ( "Latin" ),
+        .heading ( "The Mass" ),
         .paragraph ( "Latin of the Mass is from the Missale Romanum, 1962." ),
-        .heading ( "English" ),
         .paragraph ( "English of the Mass is from the Divinum Officium propers, used under the MIT licence. This app does not claim them." ),
-        .heading ( "Prayers" ),
         .paragraph ( "The prayers are shown in English, and in Latin where a Latin text is kept. This app does not claim them." ),
-        .heading ( "Other languages" ),
         .paragraph ( "Other languages are translated on the device from the English. They are not a liturgical translation." ),
-        .heading ( "The calendar" ),
-        .paragraph ( "The notes on fasting, solemnities, certain places, prefaces, and votive Masses are written for this app. They are not texts of the Missal." ),
-        .heading ( "The Epiphany proclamation" ),
-        .paragraph ( "The Latin is the traditional proclamation. The English is a rendering of that proclamation for the year." ),
-        .heading ( "This app" ),
-        .paragraph ( "The software is © 2026 Matthew Frankland. The liturgical texts are not claimed." ),
-        .heading ( "MIT licence" ),
         .license ( """
         MIT License
 
@@ -49,7 +39,12 @@ let sourcesEssay = InfoEssay (
         The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
         THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-        """ )
+        """ ),
+        .heading ( "Written for this app" ),
+        .paragraph ( "The notes on fasting, solemnities, certain places, prefaces, and votive Masses are written for this app. They are not texts of the Missal." ),
+        .paragraph ( "For the Epiphany proclamation, the Latin is the traditional proclamation. The English is a rendering of that proclamation for the year." ),
+        .heading ( "This app" ),
+        .paragraph ( "The software is © 2026 Matthew Frankland. The liturgical texts are not claimed." )
     ]
 )
 

@@ -87,43 +87,93 @@ struct InfoView: View {
 struct InfoEssayPage: View {
     let essay: InfoEssay
 
+    private var sections: [ InfoEssaySection ] {
+        var built: [ InfoEssaySection ] = [ ]
+        var heading: String?
+        var blocks: [ InfoBlock ] = [ ]
+        for block in essay.blocks {
+            if case .heading ( let title ) = block {
+                if heading != nil || !blocks.isEmpty {
+                    built.append ( InfoEssaySection ( heading: heading, blocks: blocks ) )
+                }
+                heading = title
+                blocks = [ ]
+            } else {
+                blocks.append ( block )
+            }
+        }
+        if heading != nil || !blocks.isEmpty {
+            built.append ( InfoEssaySection ( heading: heading, blocks: blocks ) )
+        }
+        return built
+    }
+
     var body: some View {
         ScrollView ( .vertical, showsIndicators: false ) {
-            VStack ( alignment: .leading, spacing: 22 ) {
-                ForEach ( Array ( essay.blocks.enumerated ( ) ), id: \.offset ) { _, block in
-                    essayBlock ( block )
+            VStack ( alignment: .leading, spacing: 14 ) {
+                ForEach ( Array ( sections.enumerated ( ) ), id: \.offset ) { _, section in
+                    InfoEssayCard ( section: section )
                 }
             }
-            .padding ( .horizontal, 20 )
-            .padding ( .vertical, 24 )
+            .padding ( .horizontal, 16 )
+            .padding ( .top, 18 )
+            .padding ( .bottom, 28 )
         }
+        .background ( Color ( .systemGroupedBackground ) )
         .navigationTitle ( essay.title )
         .navigationBarTitleDisplayMode ( .inline )
+    }
+}
+
+private struct InfoEssaySection {
+    let heading: String?
+    let blocks: [ InfoBlock ]
+}
+
+private struct InfoEssayCard: View {
+    let section: InfoEssaySection
+
+    var body: some View {
+        VStack ( alignment: .leading, spacing: 12 ) {
+            if let heading = section.heading {
+                Text ( heading.uppercased ( ) )
+                    .font ( .system ( size: 12, weight: .bold ) )
+                    .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
+                    .tracking ( 1.1 )
+            }
+            ForEach ( Array ( section.blocks.enumerated ( ) ), id: \.offset ) { _, block in
+                essayBlock ( block )
+            }
+        }
+        .padding ( 16 )
+        .frame ( maxWidth: .infinity, alignment: .leading )
+        .background ( Color ( .secondarySystemGroupedBackground ) )
+        .clipShape ( RoundedRectangle ( cornerRadius: 16 ) )
     }
 
     @ViewBuilder
     private func essayBlock ( _ block: InfoBlock ) -> some View {
         switch block {
-        case .heading ( let title ):
-            Text ( title )
-                .font ( .system ( .title3, design: .serif ).weight ( .semibold ) )
-                .foregroundStyle ( .primary )
-                .frame ( maxWidth: .infinity, alignment: .leading )
+        case .heading:
+            EmptyView ( )
         case .paragraph ( let text ):
             Text ( text )
-                .font ( .system ( .body, design: .serif ) )
+                .font ( .body )
                 .foregroundStyle ( .primary )
                 .multilineTextAlignment ( .leading )
-                .lineSpacing ( 5 )
+                .lineSpacing ( 4 )
                 .frame ( maxWidth: .infinity, alignment: .leading )
         case .bullets ( let items ):
-            VStack ( alignment: .leading, spacing: 8 ) {
+            VStack ( alignment: .leading, spacing: 10 ) {
                 ForEach ( items, id: \.self ) { item in
                     HStack ( alignment: .firstTextBaseline, spacing: 10 ) {
-                        Text ( "•" )
-                            .font ( .system ( .body, design: .serif ) )
+                        Circle ( )
+                            .fill ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
+                            .frame ( width: 6, height: 6 )
+                            .padding ( .top, 6 )
                         Text ( item )
-                            .font ( .system ( .body, design: .serif ) )
+                            .font ( .body )
+                            .foregroundStyle ( .primary )
                             .multilineTextAlignment ( .leading )
                             .frame ( maxWidth: .infinity, alignment: .leading )
                     }
@@ -131,14 +181,11 @@ struct InfoEssayPage: View {
             }
         case .license ( let text ):
             Text ( text )
-                .font ( .system ( .footnote, design: .serif ) )
+                .font ( .footnote )
                 .foregroundStyle ( .secondary )
                 .multilineTextAlignment ( .leading )
-                .lineSpacing ( 4 )
+                .lineSpacing ( 3 )
                 .frame ( maxWidth: .infinity, alignment: .leading )
-                .padding ( 14 )
-                .background ( Color ( .secondarySystemBackground ) )
-                .clipShape ( RoundedRectangle ( cornerRadius: 12 ) )
         }
     }
 }
@@ -154,19 +201,30 @@ struct HowToRead: View {
     ]
 
     var body: some View {
-        List {
-            ForEach ( rows, id: \.0 ) { row in
-                VStack ( alignment: .leading, spacing: 4 ) {
-                    Text ( row.0 )
-                        .font ( .headline )
-                    Text ( row.1 )
-                        .font ( .body )
-                        .foregroundStyle ( .secondary )
-                        .fixedSize ( horizontal: false, vertical: true )
+        ScrollView ( .vertical, showsIndicators: false ) {
+            VStack ( alignment: .leading, spacing: 14 ) {
+                ForEach ( rows, id: \.0 ) { row in
+                    VStack ( alignment: .leading, spacing: 8 ) {
+                        Text ( row.0.uppercased ( ) )
+                            .font ( .system ( size: 12, weight: .bold ) )
+                            .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
+                            .tracking ( 1.1 )
+                        Text ( row.1 )
+                            .font ( .body )
+                            .foregroundStyle ( .primary )
+                            .fixedSize ( horizontal: false, vertical: true )
+                    }
+                    .padding ( 16 )
+                    .frame ( maxWidth: .infinity, alignment: .leading )
+                    .background ( Color ( .secondarySystemGroupedBackground ) )
+                    .clipShape ( RoundedRectangle ( cornerRadius: 16 ) )
                 }
-                .padding ( .vertical, 4 )
             }
+            .padding ( .horizontal, 16 )
+            .padding ( .top, 18 )
+            .padding ( .bottom, 28 )
         }
+        .background ( Color ( .systemGroupedBackground ) )
         .navigationTitle ( "How to read a day" )
         .navigationBarTitleDisplayMode ( .inline )
     }

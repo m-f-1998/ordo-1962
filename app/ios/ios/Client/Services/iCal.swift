@@ -69,21 +69,26 @@ class OrdoCalendar {
                 return
             }
             try replaceYear ( year, calendar: calendar, ordo: ordo, locale: activeData.locale )
-            self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "\(year) saved to Calendar" )
+            self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "\(String ( year )) saved to Calendar" )
         } catch {
             fail ( "Calendar could not be saved" )
         }
     }
 
-    func remove ( ) {
+    func remove ( year: Int ) {
         guard let calendar = savedCalendar ( ) else {
             UserDefaults.standard.removeObject ( forKey: Self.idKey )
             return
         }
         do {
-            try store.removeCalendar ( calendar, commit: true )
-            UserDefaults.standard.removeObject ( forKey: Self.idKey )
-            self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "Calendar removed" )
+            try removeYear ( year, calendar: calendar )
+            if anyYearPresent ( calendar ) {
+                self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "\(String ( year )) removed from Calendar" )
+            } else {
+                try store.removeCalendar ( calendar, commit: true )
+                UserDefaults.standard.removeObject ( forKey: Self.idKey )
+                self.status.alertToast = AlertToast ( type: .complete ( .green ), title: "Calendar removed" )
+            }
         } catch {
             fail ( "Calendar could not be removed" )
         }
@@ -144,6 +149,23 @@ class OrdoCalendar {
         guard let interval = yearInterval ( year ) else { return false }
         let predicate = store.predicateForEvents ( withStart: interval.start, end: interval.end, calendars: [ calendar ] )
         return store.events ( matching: predicate ).contains { $0.url?.scheme == scheme }
+    }
+
+    /// EventKit will not search more than four years at once, so the saved years are checked one at a time.
+    private func anyYearPresent ( _ calendar: EKCalendar ) -> Bool {
+        for year in 2023...2123 where yearIsPresent ( year, calendar: calendar ) {
+            return true
+        }
+        return false
+    }
+
+    private func removeYear ( _ year: Int, calendar: EKCalendar ) throws {
+        guard let interval = yearInterval ( year ) else { return }
+        let predicate = store.predicateForEvents ( withStart: interval.start, end: interval.end, calendars: [ calendar ] )
+        for event in store.events ( matching: predicate ) where event.url?.scheme == scheme {
+            try store.remove ( event, span: .thisEvent, commit: false )
+        }
+        try store.commit ( )
     }
 
     private func replaceYear ( _ year: Int, calendar: EKCalendar, ordo: OrdoYear, locale: LocaleOrdo? ) throws {

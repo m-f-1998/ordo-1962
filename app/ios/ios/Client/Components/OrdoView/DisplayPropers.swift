@@ -608,9 +608,9 @@ struct DisplayPropers: View {
                     }
                     .padding ( .top, 16 )
                     .padding ( .bottom, celebrations.count > 1 ? 80 : 40 )
+                    .background ( PageScrollFinder ( page: pageScroll ) )
                 }
                 .multilineTextAlignment ( .leading )
-                .background ( PageScrollFinder ( page: pageScroll ) )
                 .toolbar {
                     ToolbarItem ( placement: .automatic ) {
                         Toolbar ( scroll: proxy )
@@ -674,34 +674,50 @@ final class PageScroll {
 
     /// SwiftUI ignores scrollTo while the page is still moving. Stop that movement, then jump.
     func jump ( _ proxy: ScrollViewProxy, to id: String, anchor: UnitPoint = .top, animated: Bool = false ) {
-        let root = view?.window ?? view
-        let moving = root.flatMap { Self.movingScroll ( in: $0 ) } ?? view
-        if let moving, moving.isDragging || moving.isDecelerating {
-            moving.setContentOffset ( moving.contentOffset, animated: false )
-        }
-        DispatchQueue.main.async {
-            if animated {
-                withAnimation {
-                    proxy.scrollTo ( id, anchor: anchor )
-                }
-            } else {
-                var transaction = Transaction ( )
-                transaction.disablesAnimations = true
-                withTransaction ( transaction ) {
-                    proxy.scrollTo ( id, anchor: anchor )
-                }
+        stopMoving ( )
+        // The menu is still closing on the first turn, and a coasting page can swallow that jump.
+        for delay in [ 0.0, 0.05, 0.16 ] {
+            DispatchQueue.main.asyncAfter ( deadline: .now ( ) + delay ) {
+                self.stopMoving ( )
+                self.scroll ( proxy, to: id, anchor: anchor, animated: animated && delay == 0 )
             }
         }
     }
 
-    private static func movingScroll ( in view: UIView ) -> UIScrollView? {
-        if let scroll = view as? UIScrollView, scroll.isDragging || scroll.isDecelerating {
-            return scroll
+    private func scroll ( _ proxy: ScrollViewProxy, to id: String, anchor: UnitPoint, animated: Bool ) {
+        if animated {
+            withAnimation {
+                proxy.scrollTo ( id, anchor: anchor )
+            }
+        } else {
+            var transaction = Transaction ( )
+            transaction.disablesAnimations = true
+            withTransaction ( transaction ) {
+                proxy.scrollTo ( id, anchor: anchor )
+            }
+        }
+    }
+
+    private func stopMoving ( ) {
+        if let view {
+            Self.halt ( view )
+        }
+        if let root = view?.window ?? view {
+            Self.haltMoving ( in: root )
+        }
+    }
+
+    private static func halt ( _ scroll: UIScrollView ) {
+        scroll.setContentOffset ( scroll.contentOffset, animated: false )
+    }
+
+    private static func haltMoving ( in view: UIView ) {
+        if let scroll = view as? UIScrollView, scroll.isTracking || scroll.isDragging || scroll.isDecelerating {
+            halt ( scroll )
         }
         for child in view.subviews {
-            if let found = movingScroll ( in: child ) { return found }
+            haltMoving ( in: child )
         }
-        return nil
     }
 }
 
@@ -717,7 +733,7 @@ struct PageScrollFinder: UIViewRepresentable {
 
     func updateUIView ( _ uiView: UIView, context: Context ) {
         DispatchQueue.main.async {
-            self.page.view = Self.scrollView ( from: uiView ) ?? Self.firstScroll ( in: uiView.window )
+            self.page.view = Self.scrollView ( from: uiView ) ?? Self.frontScroll ( in: uiView.window )
         }
     }
 
@@ -730,12 +746,23 @@ struct PageScrollFinder: UIViewRepresentable {
         return nil
     }
 
-    private static func firstScroll ( in view: UIView? ) -> UIScrollView? {
-        guard let view else { return nil }
-        if let scroll = view as? UIScrollView { return scroll }
-        for child in view.subviews {
-            if let found = firstScroll ( in: child ) { return found }
+    /// The ordo list stays mounted under propers, so the first scroll view in the window is often the wrong one.
+    private static func frontScroll ( in window: UIWindow? ) -> UIScrollView? {
+        guard let window else { return nil }
+        var found: [ UIScrollView ] = [ ]
+        collect ( window, into: &found )
+        return found.last { scroll in
+            guard scroll.bounds.height > 200, !scroll.isHidden, scroll.alpha > 0.01, scroll.window != nil else { return false }
+            let point = scroll.convert ( CGPoint ( x: scroll.bounds.midX, y: scroll.bounds.midY ), to: window )
+            guard let hit = window.hitTest ( point, with: nil ) else { return false }
+            return hit === scroll || hit.isDescendant ( of: scroll )
         }
-        return nil
+    }
+
+    private static func collect ( _ view: UIView, into found: inout [ UIScrollView ] ) {
+        if let scroll = view as? UIScrollView { found.append ( scroll ) }
+        for child in view.subviews {
+            collect ( child, into: &found )
+        }
     }
 }

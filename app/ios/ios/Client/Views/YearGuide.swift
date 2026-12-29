@@ -92,46 +92,69 @@ private struct EpiphanyProclamationPage: View {
 
     var body: some View {
         ScrollView ( .vertical, showsIndicators: false ) {
-            VStack ( alignment: .leading, spacing: 22 ) {
-                Text ( "Announced on the Epiphany of \(year)." )
-                    .font ( .system ( .subheadline, design: .serif ) )
-                    .foregroundStyle ( .secondary )
-                proclamationBlock ( title: "Latin", text: latinText )
-                proclamationBlock ( title: "English", text: englishText )
+            VStack ( alignment: .leading, spacing: 14 ) {
                 VStack ( alignment: .leading, spacing: 0 ) {
+                    Text ( "THE DAYS" )
+                        .font ( .system ( size: 12, weight: .bold ) )
+                        .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
+                        .tracking ( 1.1 )
+                        .padding ( .bottom, 8 )
                     ForEach ( announced, id: \.day.id ) { item in
                         Button {
                             YearPages.open ( item.day, tabState: tabState )
                         } label: {
                             HStack {
                                 Text ( item.name )
+                                    .font ( .body )
                                     .foregroundStyle ( .primary )
                                 Spacer ( )
                                 Text ( YearPages.pretty ( item.day ) )
+                                    .font ( .body )
                                     .foregroundStyle ( .secondary )
+                                Image ( systemName: "chevron.right" )
+                                    .font ( .caption.weight ( .semibold ) )
+                                    .foregroundStyle ( .tertiary )
                             }
                             .padding ( .vertical, 10 )
                         }
                         .buttonStyle ( .plain )
                     }
                 }
+                .padding ( 16 )
+                .frame ( maxWidth: .infinity, alignment: .leading )
+                .background ( Color ( .secondarySystemGroupedBackground ) )
+                .clipShape ( RoundedRectangle ( cornerRadius: 16 ) )
+                Text ( "English and Latin translations" )
+                    .font ( .footnote )
+                    .foregroundStyle ( .tertiary )
+                    .padding ( .horizontal, 4 )
+                proclamationBlock ( title: "Latin", text: latinText )
+                proclamationBlock ( title: "English", text: englishText )
             }
-            .padding ( .horizontal, 20 )
-            .padding ( .vertical, 24 )
+            .padding ( .horizontal, 16 )
+            .padding ( .top, 18 )
+            .padding ( .bottom, 28 )
         }
+        .background ( Color ( .systemGroupedBackground ) )
         .navigationTitle ( "Epiphany proclamation" )
         .navigationBarTitleDisplayMode ( .inline )
     }
 
     private func proclamationBlock ( title: String, text: String ) -> some View {
-        VStack ( alignment: .leading, spacing: 8 ) {
-            Text ( title )
-                .font ( .system ( .title3, design: .serif ).weight ( .semibold ) )
+        VStack ( alignment: .leading, spacing: 10 ) {
+            Text ( title.uppercased ( ) )
+                .font ( .system ( size: 12, weight: .bold ) )
+                .foregroundStyle ( Color ( red: 0.65, green: 0.08, blue: 0.08 ) )
+                .tracking ( 1.1 )
             Text ( text )
-                .font ( .system ( .body, design: .serif ) )
-                .lineSpacing ( 5 )
+                .font ( .body )
+                .lineSpacing ( 4 )
                 .frame ( maxWidth: .infinity, alignment: .leading )
         }
+        .padding ( 16 )
+        .frame ( maxWidth: .infinity, alignment: .leading )
+        .background ( Color ( .secondarySystemGroupedBackground ) )
+        .clipShape ( RoundedRectangle ( cornerRadius: 16 ) )
     }
 
     private var latinText: String {
